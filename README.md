@@ -1,12 +1,23 @@
+<<<<<<< HEAD
 # DAW – Template de laborator: Symfony (backend) + React (frontend) pe Docker
 
 Laboratorul **Dezvoltarea aplicațiilor web** · Informatică IFR, anul 2 · 2026–2027
+=======
+# Template de proiect – Dezvoltarea Aplicațiilor Web (IFR)
+
+Proiect de pornire pentru laboratorul disciplinei **Dezvoltarea Aplicațiilor Web**, Informatică, frecvență redusă (IFR), anul II, Facultatea de Științe, Universitatea „Vasile Alecsandri” din Bacău, anul universitar 2026–2027.
+
+Cadru didactic (curs, laborator, examen): Asist. univ. drd. asoc. Cezar-Marian Papară
+
+Proiectul este format din două aplicații separate, care comunică prin API:
+>>>>>>> 1f72f12 (refactor projectt)
 
 Acest proiect conține **două aplicații separate, care comunică între ele**, exact cum se lucrează în industrie:
 
 - **Backend** (partea de server): un API scris în **PHP Symfony**, care lucrează cu o bază de date **PostgreSQL**.
 - **Frontend** (interfața din browser): o aplicație **React**, care cere date de la backend și le afișează.
 
+<<<<<<< HEAD
 Ambele rulează în **containere Docker**, deci nu trebuie să instalați PHP, Node.js sau PostgreSQL pe calculator.
 
 ```
@@ -495,3 +506,15 @@ symfony new numele_proiectului  # creeaza un proiect Symfony nou (ultima versiun
 - React – curs pentru începători (freeCodeCamp): https://www.youtube.com/watch?v=bMknfKXIFA8
 - React în limba română (playlist): https://www.youtube.com/playlist?list=PLZuysB_DjFARX5kWZGu8hvBbmw-3VWd8w
 - Postman pentru începători (freeCodeCamp): https://www.youtube.com/watch?v=VywxIQ2ZXw4
+=======
+## Pornire rapidă
+
+```bash
+git clone https://github.com/cezarpapara/daw-template-ifr2-2026-2027.git
+cd daw-template-ifr2-2026-2027
+git checkout -b nume.prenume
+git push -u origin nume.prenume
+```
+
+Pașii pentru prima pornire a containerelor, modul de lucru cu Git și structura proiectului sunt descriși în documentul **Metodologie de lucru și template de proiect** și în îndrumarele de laborator, disponibile pe grupul Microsoft Teams al disciplinei.
+>>>>>>> 1f72f12 (refactor projectt)
