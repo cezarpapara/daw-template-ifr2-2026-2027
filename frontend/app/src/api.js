@@ -70,3 +70,45 @@ export const api = {
   runSearch: (method, values, target, steps = true) =>
     request('/api/algorithms/search', { method: 'POST', body: JSON.stringify({ method, values, target, steps }) }),
 }
+
+// --- Recenzii (laboratorul 09) ---
+// Adresa backend-ului fara „/api” la final, oricum ar fi scrisa in .env.
+const REVIEWS_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8080')
+  .replace(/\/+$/, '')
+  .replace(/\/api$/, '')
+
+// Transforma un raspuns cu eroare intr-un obiect Error cu mesaj citibil.
+async function reviewError(res) {
+  const body = await res.json().catch(() => ({}))
+  const fields = body.errors || {}
+  const message = Object.values(fields).join(' ')
+    || body.error || `Eroare ${res.status}`
+  const error = new Error(message)
+  error.fields = fields // erorile pe campuri (le folosim in laboratorul 10)
+  return error
+}
+
+// GET /api/products/{id}/reviews
+export async function getReviews(productId) {
+  const res = await fetch(`${REVIEWS_BASE}/api/products/${productId}/reviews`)
+  if (!res.ok) throw await reviewError(res)
+  return res.json()
+}
+
+// POST /api/reviews
+export async function createReview(data) {
+  const res = await fetch(`${REVIEWS_BASE}/api/reviews`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  })
+  if (!res.ok) throw await reviewError(res)
+  return res.json()
+}
+
+// DELETE /api/reviews/{id} (raspuns 204, fara corp: nu apelam res.json())
+export async function deleteReview(id) {
+  const url = `${REVIEWS_BASE}/api/reviews/${id}`
+  const res = await fetch(url, { method: 'DELETE' })
+  if (!res.ok) throw await reviewError(res)
+}
