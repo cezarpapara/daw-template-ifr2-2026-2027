@@ -78,7 +78,7 @@ final class HelloController extends AbstractController
     }
 
     // GET /api/factorial/5 -> exercitiul 4 (optional): n! pentru n intre 0 si 20
-    #[Route('/api/factorial/{n}', name: 'api_factorial', requirements: ['n' => '-?\d+'], methods: ['GET'])]
+    #[Route('/api/factorial/{n}', name: 'api_factorial', requirements: ['n' => '-?\d{1,10}'], methods: ['GET'])]
     public function factorial(int $n): JsonResponse
     {
         if ($n < 0 || $n > 20) {
