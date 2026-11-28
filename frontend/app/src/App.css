@@ -381,3 +381,10 @@ button:disabled {
   font-size: 1rem;
   font-family: inherit;
 }
+
+/* ---------------- Laboratorul 10: campuri cu eroare ---------------- */
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border: 2px solid #b42318;
+}
