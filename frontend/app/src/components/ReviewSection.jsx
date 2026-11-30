@@ -7,15 +7,16 @@ export default function ReviewSection({ productId }) {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
   const [successMsg, setSuccessMsg] = useState('');
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [editingId, setEditingId] = useState(null);
 
-  // Se execută la afișare și ori de câte ori se schimbă productId.
   useEffect(() => {
     setLoading(true);
     setError('');
+    setFieldErrors({});
     setEditingId(null);
     setForm(EMPTY_FORM);
     getReviews(productId)
@@ -31,6 +32,7 @@ export default function ReviewSection({ productId }) {
   function handleEdit(review) {
     setEditingId(review.id);
     setError('');
+    setFieldErrors({});
     setForm({
       author: review.author,
       rating: String(review.rating),
@@ -42,12 +44,14 @@ export default function ReviewSection({ productId }) {
     setEditingId(null);
     setForm(EMPTY_FORM);
     setError('');
+    setFieldErrors({});
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
     setSaving(true);
     setError('');
+    setFieldErrors({});
     setSuccessMsg('');
 
     const payload = {
@@ -64,13 +68,14 @@ export default function ReviewSection({ productId }) {
         setEditingId(null);
       } else {
         const created = await createReview(payload);
-        setReviews((list) => [created, ...list]); // recenzia nouă apare prima
+        setReviews((list) => [created, ...list]);
       }
       setForm(EMPTY_FORM);
       setSuccessMsg('Mulțumim pentru recenzie!');
       setTimeout(() => setSuccessMsg(''), 3000);
     } catch (err) {
       setError(err.message);
+      setFieldErrors(err.fields || {});
     } finally {
       setSaving(false);
     }
@@ -89,7 +94,6 @@ export default function ReviewSection({ productId }) {
     }
   }
 
-  // Exercițiul 1: nota medie cu o zecimală
   const averageRating = reviews.length > 0
     ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
     : null;
@@ -132,7 +136,7 @@ export default function ReviewSection({ productId }) {
         ))}
       </ul>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <h3>{editingId !== null ? 'Editați recenzia' : 'Adăugați o recenzie'}</h3>
         <label>
           Numele vostru
@@ -140,16 +144,24 @@ export default function ReviewSection({ productId }) {
             name="author"
             value={form.author}
             onChange={handleChange}
+            aria-invalid={Boolean(fieldErrors.author)}
             required
           />
+          {fieldErrors.author && <span className="error">{fieldErrors.author}</span>}
         </label>
         <label>
           Nota
-          <select name="rating" value={form.rating} onChange={handleChange}>
+          <select
+            name="rating"
+            value={form.rating}
+            onChange={handleChange}
+            aria-invalid={Boolean(fieldErrors.rating)}
+          >
             {[5, 4, 3, 2, 1].map((n) => (
               <option key={n} value={n}>{n}</option>
             ))}
           </select>
+          {fieldErrors.rating && <span className="error">{fieldErrors.rating}</span>}
         </label>
         <label>
           Comentariu (opțional)
@@ -157,8 +169,10 @@ export default function ReviewSection({ productId }) {
             name="comment"
             value={form.comment}
             onChange={handleChange}
+            aria-invalid={Boolean(fieldErrors.comment)}
             rows={3}
           />
+          {fieldErrors.comment && <span className="error">{fieldErrors.comment}</span>}
         </label>
         <div className="review-actions">
           <button type="submit" disabled={saving}>

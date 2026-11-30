@@ -152,3 +152,9 @@ button {
 .form-error { color: #b42318; margin: 0; font-size: 0.9rem; }
 .form-success { color: #2e7d32; font-weight: bold; }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
+.reviews input[aria-invalid="true"],
+.reviews select[aria-invalid="true"],
+.reviews textarea[aria-invalid="true"] {
+  border: 2px solid #dc2626;
+  outline: none;
+}
