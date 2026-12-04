@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api.js'
 
-// Pagina Categorii: lista categoriilor + formular de adaugare
+// Pagina Marci masini: lista marcilor + formular de adaugare
 function CategoriesPage() {
   const [categories, setCategories] = useState([])
   const [name, setName] = useState('')
   const [error, setError] = useState(null)
+  const [success, setSuccess] = useState(null)
 
-  // Incarca lista de categorii de la backend
+  // Incarca lista de marci de la backend
   function loadCategories() {
     api.getCategories()
-      .then((data) => setCategories(data))
-      .catch((err) => setError(err.message))
+        .then((data) => setCategories(data))
+        .catch((err) => setError(err.message))
   }
 
   useEffect(() => {
@@ -25,54 +26,57 @@ function CategoriesPage() {
       await api.createCategory({ name })
       setName('')
       setError(null)
+      setSuccess('Marca a fost adaugata cu succes!')
       loadCategories()
     } catch (err) {
+      setSuccess(null)
       setError(err.message)
     }
   }
 
   return (
-    <>
-      <h1>Categorii</h1>
+      <>
+        <h1>Mărci mașini</h1>
 
-      {error && <div className="status status-error">{error}</div>}
+        {error && <div className="status status-error">{error}</div>}
+        {success && <div className="status status-ok">{success}</div>}
 
-      <section className="card">
-        <h2>Adauga o categorie</h2>
-        <form onSubmit={handleSubmit} className="form">
-          <input
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            placeholder="Numele categoriei"
-            required
-          />
-          <button type="submit">Adauga</button>
-        </form>
-      </section>
+        <section className="card">
+          <h2>Adaugă o marcă</h2>
+          <form onSubmit={handleSubmit} className="form">
+            <input
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder="Numele mărcii (ex: Audi, Dacia)"
+                required
+            />
+            <button type="submit">Adaugă</button>
+          </form>
+        </section>
 
-      <section className="card">
-        <h2>Lista categoriilor</h2>
-        <table>
-          <thead>
+        <section className="card">
+          <h2>Lista mărcilor</h2>
+          <table>
+            <thead>
             <tr>
               <th>ID</th>
-              <th>Nume</th>
-              <th>Numar produse</th>
+              <th>Marcă</th>
+              <th>Număr mașini</th>
             </tr>
-          </thead>
-          <tbody>
+            </thead>
+            <tbody>
             {categories.map((category) => (
-              <tr key={category.id}>
-                <td>{category.id}</td>
-                <td>{category.name}</td>
-                <td>{category.productCount}</td>
-              </tr>
+                <tr key={category.id}>
+                  <td>{category.id}</td>
+                  <td>{category.name}</td>
+                  <td>{category.productCount}</td>
+                </tr>
             ))}
-          </tbody>
-        </table>
-        {categories.length === 0 && <p>Nu exista categorii.</p>}
-      </section>
-    </>
+            </tbody>
+          </table>
+          {categories.length === 0 && <p>Nu există mărci înregistrate.</p>}
+        </section>
+      </>
   )
 }
 

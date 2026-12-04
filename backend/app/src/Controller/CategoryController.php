@@ -33,7 +33,7 @@ class CategoryController extends AbstractController
         required: true,
         content: new OA\JsonContent(
             required: ['name'],
-            properties: [new OA\Property(property: 'name', type: 'string', example: 'Jucarii')]
+            properties: [new OA\Property(property: 'name', type: 'string', example: 'Dacia')]
         )
     )]
     #[OA\Response(response: 201, description: 'Categoria a fost creata')]

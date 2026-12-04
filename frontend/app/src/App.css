@@ -1,7 +1,8 @@
 :root {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 23px;
   color: #1f2933;
-  background: #f5f7fa;
+  background: #F5E6C4;
 }
 
 body {
@@ -13,18 +14,19 @@ body {
   display: flex;
   align-items: center;
   gap: 24px;
-  padding: 12px 24px;
+  padding: 14px 28px;
   background: #1f2933;
 }
 
 .logo {
   color: #ffffff;
   font-weight: 700;
+  font-size: 1.15rem;
 }
 
 .header nav {
   display: flex;
-  gap: 16px;
+  gap: 20px;
 }
 
 .header a {
@@ -39,7 +41,7 @@ body {
 
 /* Continutul paginii */
 .container {
-  max-width: 860px;
+  max-width: 960px;
   margin: 32px auto;
   padding: 0 16px;
 }
@@ -57,8 +59,8 @@ h1 {
   background: #ffffff;
   border: 1px solid #e4e7eb;
   border-radius: 8px;
-  padding: 20px 24px;
-  margin: 16px 0;
+  padding: 22px 26px;
+  margin: 18px 0;
 }
 
 code {
@@ -97,14 +99,14 @@ table {
 th,
 td {
   text-align: left;
-  padding: 8px;
+  padding: 12px 10px;
   border-bottom: 1px solid #e4e7eb;
 }
 
 /* Formulare */
 .form {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
@@ -115,7 +117,7 @@ td {
 
 input,
 select {
-  padding: 8px 10px;
+  padding: 10px 12px;
   border: 1px solid #cbd2d9;
   border-radius: 6px;
   font-size: 1rem;
@@ -126,13 +128,13 @@ button {
   color: #ffffff;
   border: none;
   border-radius: 6px;
-  padding: 8px 16px;
+  padding: 10px 18px;
   font-size: 1rem;
   cursor: pointer;
 }
 
 .button-danger {
   background: #e12d39;
-  padding: 4px 10px;
-  font-size: 0.9rem;
+  padding: 6px 12px;
+  font-size: 0.95rem;
 }

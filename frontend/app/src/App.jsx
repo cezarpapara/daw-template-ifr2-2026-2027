@@ -1,35 +1,33 @@
-import { NavLink, Route, Routes } from 'react-router'
-import HomePage from './pages/HomePage.jsx'
-import CategoriesPage from './pages/CategoriesPage.jsx'
-import ProductsPage from './pages/ProductsPage.jsx'
-import ProductDetailsPage from './pages/ProductDetailsPage.jsx'
 import './App.css'
+import { BrowserRouter, NavLink, Navigate, Route, Routes } from 'react-router-dom'
+import HomePage from './pages/HomePage'
+import CategoriesPage from './pages/CategoriesPage'
+import ProductsPage from './pages/ProductsPage'
+import ProductDetailsPage from './pages/ProductDetailsPage'
 
-// Structura comuna a tuturor paginilor: meniul de sus + pagina curenta
-function App() {
-  return (
-    <>
-      <header className="header">
-        <span className="logo">DAW</span>
-        <nav>
-          <NavLink to="/" end>Acasa</NavLink>
-          <NavLink to="/categorii">Categorii</NavLink>
-          <NavLink to="/produse">Produse</NavLink>
-        </nav>
-      </header>
+export default function App() {
+    return (
+        <BrowserRouter>
+            <header className="header">
+                <span className="logo">Showroom Auto</span>
+                <nav>
+                    <NavLink to="/" end>
+                        Acasă
+                    </NavLink>
+                    <NavLink to="/categories">Mărci</NavLink>
+                    <NavLink to="/products">Mașini</NavLink>
+                </nav>
+            </header>
 
-      <main className="container">
-        {/* Fiecare adresa (URL) afiseaza o alta pagina */}
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/categorii" element={<CategoriesPage />} />
-          <Route path="/produse" element={<ProductsPage />} />
-          <Route path="/produse/:id" element={<ProductDetailsPage />} />
-          <Route path="*" element={<p>Pagina nu exista.</p>} />
-        </Routes>
-      </main>
-    </>
-  )
+            <main className="container">
+                <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/categories" element={<CategoriesPage />} />
+                    <Route path="/products" element={<ProductsPage />} />
+                    <Route path="/products/:id" element={<ProductDetailsPage />} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+            </main>
+        </BrowserRouter>
+    )
 }
-
-export default App

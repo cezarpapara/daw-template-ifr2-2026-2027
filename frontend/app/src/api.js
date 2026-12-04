@@ -32,7 +32,7 @@ export const api = {
 
   // POST /api/categories
   createCategory: (category) =>
-    request('/api/categories', { method: 'POST', body: JSON.stringify(category) }),
+      request('/api/categories', { method: 'POST', body: JSON.stringify(category) }),
 
   // GET /api/products
   getProducts: () => request('/api/products'),
@@ -42,7 +42,11 @@ export const api = {
 
   // POST /api/products
   createProduct: (product) =>
-    request('/api/products', { method: 'POST', body: JSON.stringify(product) }),
+      request('/api/products', { method: 'POST', body: JSON.stringify(product) }),
+
+  // PUT /api/products/{id}
+  updateProduct: (id, product) =>
+      request(`/api/products/${id}`, { method: 'PUT', body: JSON.stringify(product) }),
 
   // DELETE /api/products/{id}
   deleteProduct: (id) => request(`/api/products/${id}`, { method: 'DELETE' }),
