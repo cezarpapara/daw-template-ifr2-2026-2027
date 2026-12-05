@@ -117,6 +117,8 @@ td {
 
 input,
 select {
+  flex: 1;
+  min-width: 350px;
   padding: 10px 12px;
   border: 1px solid #cbd2d9;
   border-radius: 6px;

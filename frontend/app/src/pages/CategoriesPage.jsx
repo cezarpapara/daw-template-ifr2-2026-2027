@@ -47,7 +47,7 @@ function CategoriesPage() {
             <input
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                placeholder="Numele mărcii (ex: Audi, Dacia)"
+                placeholder="Numele mărcii (ex:Audi da nu vedi)"
                 required
             />
             <button type="submit">Adaugă</button>
