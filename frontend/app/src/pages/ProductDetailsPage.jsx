@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { api } from '../api.js';
@@ -30,6 +29,10 @@ function ProductDetailsPage() {
 
   return (
     <>
+      <title>
+        {product ? `${product.name} - Aplicație DAW` : 'Produs - Aplicație DAW'}
+      </title>
+
       <p>
         <Link to="/produse">&larr; Înapoi la produse</Link>
       </p>

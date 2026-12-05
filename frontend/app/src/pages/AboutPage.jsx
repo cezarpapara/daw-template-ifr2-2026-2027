@@ -52,7 +52,10 @@ export default function AboutPage() {
 
   return (
     <section>
+      <title>Despre - Aplicație DAW</title>
+
       <p role="status">{salut}</p>
+
       <PageTitle
         title="Despre proiect"
         subtitle="Aplicație realizată la laboratorul DAW, 2026–2027."

@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 import { api } from '../api.js'
 
@@ -21,6 +22,7 @@ function CategoriesPage() {
   // Trimite formularul: POST /api/categories
   async function handleSubmit(event) {
     event.preventDefault() // opreste reincarcarea paginii
+
     try {
       await api.createCategory({ name })
       setName('')
@@ -33,25 +35,34 @@ function CategoriesPage() {
 
   return (
     <>
+      <title>Categorii - Aplicație DAW</title>
+
       <h1>Categorii</h1>
 
       {error && <div className="status status-error">{error}</div>}
 
       <section className="card">
         <h2>Adauga o categorie</h2>
+
         <form onSubmit={handleSubmit} className="form">
-          <input
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            placeholder="Numele categoriei"
-            required
-          />
+          <label className="form-field">
+            Numele categoriei
+            <input
+              name="categoryName"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              placeholder="Numele categoriei"
+              required
+            />
+          </label>
+
           <button type="submit">Adauga</button>
         </form>
       </section>
 
       <section className="card">
         <h2>Lista categoriilor</h2>
+
         <table>
           <thead>
             <tr>
@@ -60,6 +71,7 @@ function CategoriesPage() {
               <th>Numar produse</th>
             </tr>
           </thead>
+
           <tbody>
             {categories.map((category) => (
               <tr key={category.id}>
@@ -70,6 +82,7 @@ function CategoriesPage() {
             ))}
           </tbody>
         </table>
+
         {categories.length === 0 && <p>Nu exista categorii.</p>}
       </section>
     </>

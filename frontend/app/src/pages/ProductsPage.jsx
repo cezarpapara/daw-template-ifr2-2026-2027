@@ -70,6 +70,8 @@ function ProductsPage() {
 
   return (
     <>
+      <title>Produse - Aplicație DAW</title>
+
       <h1>Produse</h1>
 
       {error && <div className="status status-error">{error}</div>}
@@ -78,45 +80,57 @@ function ProductsPage() {
         <h2>Adaugă un produs</h2>
 
         <form onSubmit={handleSubmit} className="form form-grid">
-          <input
-            name="name"
-            value={form.name}
-            onChange={handleChange}
-            placeholder="Nume"
-            required
-          />
+          <label className="form-field">
+            Nume
+            <input
+              name="name"
+              value={form.name}
+              onChange={handleChange}
+              placeholder="Nume"
+              required
+            />
+          </label>
 
-          <input
-            name="price"
-            value={form.price}
-            onChange={handleChange}
-            placeholder="Preț (ex: 49.99)"
-            type="number"
-            step="0.01"
-            min="0"
-            required
-          />
+          <label className="form-field">
+            Preț
+            <input
+              name="price"
+              value={form.price}
+              onChange={handleChange}
+              placeholder="Preț (ex: 49.99)"
+              type="number"
+              step="0.01"
+              min="0"
+              required
+            />
+          </label>
 
-          <select
-            name="categoryId"
-            value={form.categoryId}
-            onChange={handleChange}
-            required
-          >
-            <option value="">Alege categoria</option>
-            {categories.map((category) => (
-              <option key={category.id} value={category.id}>
-                {category.name}
-              </option>
-            ))}
-          </select>
+          <label className="form-field">
+            Categoria
+            <select
+              name="categoryId"
+              value={form.categoryId}
+              onChange={handleChange}
+              required
+            >
+              <option value="">Alege categoria</option>
+              {categories.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {category.name}
+                </option>
+              ))}
+            </select>
+          </label>
 
-          <input
-            name="description"
-            value={form.description}
-            onChange={handleChange}
-            placeholder="Descriere (opțional)"
-          />
+          <label className="form-field">
+            Descriere (opțional)
+            <input
+              name="description"
+              value={form.description}
+              onChange={handleChange}
+              placeholder="Descriere (opțional)"
+            />
+          </label>
 
           <button type="submit">Adaugă</button>
         </form>

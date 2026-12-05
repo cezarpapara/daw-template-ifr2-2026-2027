@@ -14,6 +14,7 @@ function HomePage() {
 
   return (
     <>
+    <title>Acasa - Aplicatie DAW</title>
       <h1>Aplicatie DAW Madalina-Gabriela</h1>
       <p className="subtitle">Frontend React conectat la un backend Symfony</p>
 

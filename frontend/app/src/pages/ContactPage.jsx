@@ -72,6 +72,8 @@ export default function ContactPage() {
 
   return (
     <section>
+      <title>Contact - Aplicație DAW</title>
+
       <h1>Contact</h1>
 
       {sent && (
@@ -91,6 +93,7 @@ export default function ContactPage() {
             onBlur={handleBlur}
             required
           />
+
           {touched.name && errors.name && (
             <p className="form-error">{errors.name}</p>
           )}
@@ -107,6 +110,7 @@ export default function ContactPage() {
             onBlur={handleBlur}
             required
           />
+
           {touched.email && errors.email && (
             <p className="form-error">{errors.email}</p>
           )}
@@ -122,6 +126,7 @@ export default function ContactPage() {
             onBlur={handleBlur}
             required
           />
+
           {touched.subject && errors.subject && (
             <p className="form-error">{errors.subject}</p>
           )}
@@ -138,7 +143,9 @@ export default function ContactPage() {
             onBlur={handleBlur}
             required
           />
+
           <small>{values.message.length} / 500</small>
+
           {touched.message && errors.message && (
             <p className="form-error">{errors.message}</p>
           )}
@@ -151,3 +158,4 @@ export default function ContactPage() {
     </section>
   );
 }
+

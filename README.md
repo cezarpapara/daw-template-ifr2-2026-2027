@@ -1,39 +1,30 @@
-# Template de proiect – Dezvoltarea Aplicațiilor Web (IFR)
+# Aplicație DAW Mădălina-Gabriela
 
-Proiect de pornire pentru laboratorul disciplinei **Dezvoltarea Aplicațiilor Web**, Informatică, frecvență redusă (IFR), anul II, Facultatea de Științe, Universitatea „Vasile Alecsandri” din Bacău, anul universitar 2026–2027.
+Proiect realizat pentru disciplina Dezvoltarea Aplicațiilor Web, anul universitar 2026–2027.
 
-Cadru didactic (curs, laborator, examen): Asist. univ. drd. asoc. Cezar-Marian Papară
+Aplicația permite gestionarea categoriilor și produselor, afișarea detaliilor unui produs și adăugarea sau ștergerea recenziilor. Include și pagini pentru prezentarea algoritmilor de sortare, căutare și analiza complexității.
 
-Proiectul este format din două aplicații separate, care comunică prin API:
+## Tehnologii
 
-- **backend** – PHP Symfony, cu bază de date PostgreSQL;
-- **frontend** – React.
+- Symfony 8 și PHP 8.5
+- PostgreSQL 18
+- Doctrine ORM
+- React 19 și Vite
+- Docker Compose
 
-Totul rulează în containere Docker; nu este nevoie să instalați PHP, Node.js sau PostgreSQL pe calculator.
+## Funcționalități
 
-## Pornire rapidă
+- afișarea și adăugarea categoriilor;
+- afișarea, căutarea, adăugarea și ștergerea produselor;
+- pagina individuală a fiecărui produs;
+- adăugarea și ștergerea recenziilor;
+- validarea datelor în backend și afișarea erorilor în React;
+- demonstrarea algoritmilor de sortare și căutare;
+- compararea complexității algoritmilor.
 
-```bash
-git clone https://github.com/cezarpapara/daw-template-ifr2-2026-2027.git
-cd daw-template-ifr2-2026-2027
-git checkout -b nume.prenume
-git push -u origin nume.prenume
-```
+## Rulare
 
-Pașii pentru prima pornire a containerelor, modul de lucru cu Git și structura proiectului sunt descriși în documentul **Metodologie de lucru și template de proiect** și în îndrumarele de laborator, disponibile pe grupul Microsoft Teams al disciplinei.
+1. Clonarea repository-ului:
 
-## Modulul Algoritmi – Proiectarea algoritmilor
-
-Același proiect este folosit și la laboratorul disciplinei **Proiectarea algoritmilor** (Informatică IFR, anul II). Modulul de algoritmi nu folosește baza de date și se află în:
-
-- `backend/app/src/Algorithm/` – algoritmii (sortare, căutare), contorul de operații și generatorul de date;
-- `backend/app/src/Controller/SortController.php`, `SearchController.php` – API-ul (`/api/algorithms/...`, documentat în Swagger);
-- `frontend/app/src/pages/` – paginile **Sortare**, **Căutare** și **Complexitate**.
-
-O metodă nouă de sortare se adaugă creând în `backend/app/src/Algorithm/Sort/` o clasă care implementează `SortAlgorithmInterface`; ea apare automat în API și în interfață. Toți algoritmii se verifică cu:
-
-```bash
-docker exec -it daw-php php bin/console app:algoritmi:verifica
-```
-
-Detaliile sunt în îndrumarul de laborator al disciplinei, disponibil pe grupul Microsoft Teams.
+   ```bash
+   git clone https://github.com/cezarpapara/daw-template-ifr2-2026-2027.git
