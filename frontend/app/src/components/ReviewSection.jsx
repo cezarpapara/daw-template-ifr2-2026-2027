@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { getReviews, createReview, deleteReview } from '../api';
 
@@ -7,6 +8,7 @@ export default function ReviewSection({ productId }) {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState('');
@@ -16,6 +18,7 @@ export default function ReviewSection({ productId }) {
 
     setLoading(true);
     setError('');
+    setFieldErrors({});
     setReviews([]);
     setSuccess('');
 
@@ -60,6 +63,7 @@ export default function ReviewSection({ productId }) {
     e.preventDefault();
     setSaving(true);
     setError('');
+    setFieldErrors({});
     setSuccess('');
 
     try {
@@ -75,6 +79,7 @@ export default function ReviewSection({ productId }) {
       setSuccess('Mulțumim pentru recenzie!');
     } catch (err) {
       setError(err.message);
+      setFieldErrors(err.fields || {});
     } finally {
       setSaving(false);
     }
@@ -135,7 +140,7 @@ export default function ReviewSection({ productId }) {
         ))}
       </ul>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <h3>Adăugați o recenzie</h3>
 
         <label>
@@ -145,7 +150,12 @@ export default function ReviewSection({ productId }) {
             value={form.author}
             onChange={handleChange}
             required
+            aria-invalid={Boolean(fieldErrors.author)}
+            className={fieldErrors.author ? 'field-error' : ''}
           />
+          {fieldErrors.author && (
+            <span className="error">{fieldErrors.author}</span>
+          )}
         </label>
 
         <label>
@@ -154,6 +164,8 @@ export default function ReviewSection({ productId }) {
             name="rating"
             value={form.rating}
             onChange={handleChange}
+            aria-invalid={Boolean(fieldErrors.rating)}
+            className={fieldErrors.rating ? 'field-error' : ''}
           >
             {[5, 4, 3, 2, 1].map((number) => (
               <option key={number} value={number}>
@@ -161,6 +173,9 @@ export default function ReviewSection({ productId }) {
               </option>
             ))}
           </select>
+          {fieldErrors.rating && (
+            <span className="error">{fieldErrors.rating}</span>
+          )}
         </label>
 
         <label>
@@ -170,7 +185,12 @@ export default function ReviewSection({ productId }) {
             value={form.comment}
             onChange={handleChange}
             rows={3}
+            aria-invalid={Boolean(fieldErrors.comment)}
+            className={fieldErrors.comment ? 'field-error' : ''}
           />
+          {fieldErrors.comment && (
+            <span className="error">{fieldErrors.comment}</span>
+          )}
         </label>
 
         <button type="submit" disabled={saving || loading}>
@@ -180,6 +200,3 @@ export default function ReviewSection({ productId }) {
     </section>
   );
 }
-
-
-

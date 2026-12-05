@@ -1,3 +1,4 @@
+
 :root {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: #1f2933;
@@ -119,6 +120,25 @@ select {
   border: 1px solid #cbd2d9;
   border-radius: 6px;
   font-size: 1rem;
+}
+
+textarea {
+  padding: 8px 10px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.field-error {
+  border: 2px solid #e12d39;
+}
+
+.error {
+  display: block;
+  margin-top: 4px;
+  color: #e12d39;
+  font-size: 0.9rem;
 }
 
 button {
