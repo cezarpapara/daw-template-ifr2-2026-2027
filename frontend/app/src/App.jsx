@@ -3,10 +3,12 @@ import HomePage from './pages/HomePage.jsx'
 import CategoriesPage from './pages/CategoriesPage.jsx'
 import ProductsPage from './pages/ProductsPage.jsx'
 import ProductDetailsPage from './pages/ProductDetailsPage.jsx'
+import OfertaCursuriPage from './pages/OfertaCursuriPage.jsx'
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import './App.css'
 import Members from './Members';
+
 // Structura comuna a tuturor paginilor: meniul de sus + pagina curenta
 function App() {
   return (
@@ -15,6 +17,7 @@ function App() {
         <span className="logo">DAW</span>
         <nav>
           <NavLink to="/" end>Acasa</NavLink>
+          <NavLink to="/cursuri">Ofertă Cursuri</NavLink>
           <NavLink to="/categorii">Categorii</NavLink>
           <NavLink to="/produse">Produse</NavLink>
           <NavLink to="/membri">Membri</NavLink>
@@ -27,13 +30,14 @@ function App() {
         {/* Fiecare adresa (URL) afiseaza o alta pagina */}
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/cursuri" element={<OfertaCursuriPage />} />
           <Route path="/categorii" element={<CategoriesPage />} />
           <Route path="/produse" element={<ProductsPage />} />
           <Route path="/produse/:id" element={<ProductDetailsPage />} />
-          <Route path="/membri" element={<Members />} /><Route path="*" element={<p>Pagina nu exista.</p>} />
           <Route path="/membri" element={<Members />} />
           <Route path="/despre" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<p>Pagina nu exista.</p>} />
         </Routes>
       </main>
     </>

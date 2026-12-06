@@ -46,6 +46,15 @@ export const api = {
 
   // DELETE /api/products/{id}
   deleteProduct: (id) => request(`/api/products/${id}`, { method: 'DELETE' }),
+
+  // --- Oferta Cursuri & Modalitati de sustinere ---
+  getModalitati: () => request('/api/modalitati'),
+  getCursuri: () => request('/api/cursuri'),
+  createCurs: (curs) =>
+    request('/api/cursuri', { method: 'POST', body: JSON.stringify(curs) }),
+  updateCurs: (id, curs) =>
+    request(`/api/cursuri/${id}`, { method: 'PUT', body: JSON.stringify(curs) }),
+  deleteCurs: (id) => request(`/api/cursuri/${id}`, { method: 'DELETE' }),
 }
 // --- Recenzii (laboratorul 09) ---
 // Adresa backend-ului fără „/api” la final, oricum ar fi scrisă în .env.
