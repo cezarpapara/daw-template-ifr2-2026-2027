@@ -7,6 +7,7 @@ import SortingPage from './pages/SortingPage.jsx'
 import SearchPage from './pages/SearchPage.jsx'
 import ComplexityPage from './pages/ComplexityPage.jsx'
 import BooksPage from './pages/BooksPage.jsx'
+import HashPage from './pages/HashPage.jsx'
 import './App.css'
 
 // Structura comuna a tuturor paginilor: meniul de sus + pagina curenta
@@ -24,6 +25,7 @@ function App() {
           <NavLink to="/sortare">Sortare</NavLink>
           <NavLink to="/cautare">Cautare</NavLink>
           <NavLink to="/complexitate">Complexitate</NavLink>
+          <NavLink to="/dispersie">Dispersie</NavLink>
         </nav>
       </header>
 
@@ -38,6 +40,7 @@ function App() {
           <Route path="/sortare" element={<SortingPage />} />
           <Route path="/cautare" element={<SearchPage />} />
           <Route path="/complexitate" element={<ComplexityPage />} />
+          <Route path="/dispersie" element={<HashPage />} />
           <Route path="*" element={<p>Pagina nu exista.</p>} />
         </Routes>
       </main>
