@@ -1,0 +1,78 @@
+.optimization-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+.optimization-page > p {
+  margin-bottom: 30px;
+  color: #555;
+}
+
+.optimization-page h2 {
+  margin-top: 32px;
+  margin-bottom: 16px;
+}
+
+.optimization-page h3 {
+  margin-top: 10px;
+}
+
+.optimization-page form {
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+  margin-bottom: 20px;
+  background: #f7f8fa;
+  border: 1px solid #dfe3e8;
+  border-radius: 10px;
+}
+
+.optimization-page label {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  font-weight: 600;
+}
+
+.optimization-page input,
+.optimization-page textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: normal;
+  border: 1px solid #b9c1ca;
+  border-radius: 6px;
+  background: white;
+}
+
+.optimization-page textarea {
+  min-height: 120px;
+  resize: vertical;
+  font-family: Consolas, monospace;
+}
+
+.optimization-page button {
+  justify-self: start;
+  padding: 10px 18px;
+}
+
+.optimization-page form + div {
+  padding: 18px 22px;
+  margin-bottom: 26px;
+  background: #eef7ff;
+  border-left: 4px solid #1687d9;
+  border-radius: 6px;
+}
+
+.optimization-page ul {
+  line-height: 1.7;
+}
+
+
+
+
+
+
+
