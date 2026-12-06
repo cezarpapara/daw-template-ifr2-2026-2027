@@ -9,6 +9,7 @@ import ComplexityPage from './pages/ComplexityPage.jsx'
 import BooksPage from './pages/BooksPage.jsx'
 import HashPage from './pages/HashPage.jsx'
 import HuffmanPage from './pages/HuffmanPage.jsx'
+import HammingPage from './pages/HammingPage.jsx'
 import './App.css'
 
 // Structura comuna a tuturor paginilor: meniul de sus + pagina curenta
@@ -28,6 +29,7 @@ function App() {
           <NavLink to="/complexitate">Complexitate</NavLink>
           <NavLink to="/dispersie">Dispersie</NavLink>
           <NavLink to="/compresie">Compresie</NavLink>
+          <NavLink to="/erori">Erori</NavLink>
         </nav>
       </header>
 
@@ -44,6 +46,7 @@ function App() {
           <Route path="/complexitate" element={<ComplexityPage />} />
           <Route path="/dispersie" element={<HashPage />} />
           <Route path="/compresie" element={<HuffmanPage />} />
+          <Route path="/erori" element={<HammingPage />} />
           <Route path="*" element={<p>Pagina nu exista.</p>} />
         </Routes>
       </main>

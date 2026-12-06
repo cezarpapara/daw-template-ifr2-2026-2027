@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Algorithm\Coding\HuffmanCoder;
+use App\Algorithm\Coding\HammingCode;
 use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -76,4 +77,41 @@ class CodingController extends AbstractController
 
         return $this->json($result);
     }
+     #[Route(
+        '/api/algorithms/coding/hamming',
+        name: 'api_algorithms_coding_hamming',
+        methods: ['POST']
+    )]
+    public function hamming(
+        Request $request,
+        HammingCode $coder
+    ): JsonResponse {
+        $payload = $request->toArray();
+
+        $data = (string) ($payload['data'] ?? '');
+        $received = (string) ($payload['received'] ?? '');
+
+        try {
+            $encoded = $coder->encode($data);
+
+            if ($received === '') {
+                $received = $encoded;
+            }
+
+            $decoded = $coder->decode($received);
+        } catch (\InvalidArgumentException $exception) {
+            return $this->json(
+                ['error' => $exception->getMessage()],
+                Response::HTTP_BAD_REQUEST
+            );
+        }
+
+        return $this->json([
+            'data' => $data,
+            'encoded' => $encoded,
+            'received' => $received,
+            'decoded' => $decoded,
+        ]);
+    }
+
 }
