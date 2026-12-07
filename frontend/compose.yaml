@@ -19,6 +19,6 @@ services:
     volumes:
       # codul din frontend/app apare in container in /app;
       # modificarile salvate se vad imediat in browser (fara build din nou)
-      - ./app:/app
+      - ./app:/app:Z
       # node_modules ramane doar in container (nu se amesteca cu Windows/macOS)
       - /app/node_modules
