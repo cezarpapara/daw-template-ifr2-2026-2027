@@ -47,12 +47,12 @@ body {
     text-align: center; padding: 1rem;
     color: #fff; background: var(--culoare-principala);
 }
-/* Tabletă: de la 600px în sus */
+/* tableta, de la 600px */
 @media (min-width: 600px) {
     .antet { flex-direction: row; justify-content: space-between; }
     .grila { grid-template-columns: repeat(2, 1fr); }
 }
-/* Desktop: de la 900px în sus */
+/* desktop, de la 900px */
 @media (min-width: 900px) {
     .continut { grid-template-columns: 3fr 1fr; }
     .newsletter { grid-column: 1 / -1; }
