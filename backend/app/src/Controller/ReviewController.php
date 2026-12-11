@@ -13,25 +13,30 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 #[OA\Tag(name: 'Reviews')]
 final class ReviewController extends AbstractController
 {
-    private const EXAMPLE = ['author' => 'Ana Popescu', 'rating' => 5,
-        'comment' => 'Recomand!', 'productId' => 1];
+    private const EXAMPLE = [
+        'author' => 'Ana Popescu',
+        'rating' => 5,
+        'comment' => 'Recomand!',
+        'productId' => 1
+    ];
 
     public function __construct(
         private EntityManagerInterface $em,
         private ReviewRepository $reviews,
         private ProductRepository $products,
-    ) {
-    }
+        private ValidatorInterface $validator,
+    ) {}
 
     #[Route('/api/reviews', methods: ['GET'])]
     public function list(): JsonResponse
     {
         $items = $this->reviews->findBy([], ['createdAt' => 'DESC']);
-        return $this->json(array_map(fn (Review $r) => $r->toArray(), $items));
+        return $this->json(array_map(fn(Review $r) => $r->toArray(), $items));
     }
 
     #[Route('/api/reviews/{id<\d+>}', methods: ['GET'])] // {id<\d+>}: doar cifre
@@ -52,7 +57,7 @@ final class ReviewController extends AbstractController
             return $this->json(['error' => 'Produsul nu există.'], 404);
         }
         $items = $this->reviews->findBy(['product' => $product], ['createdAt' => 'DESC']);
-        return $this->json(array_map(fn (Review $r) => $r->toArray(), $items));
+        return $this->json(array_map(fn(Review $r) => $r->toArray(), $items));
     }
 
     #[Route('/api/reviews', methods: ['POST'])]
@@ -106,28 +111,17 @@ final class ReviewController extends AbstractController
         } catch (JsonException) {
             return ['body' => 'Corpul cererii trebuie să fie un obiect JSON valid.'];
         }
-        $errors = [];
         $author = is_string($data['author'] ?? null) ? trim($data['author']) : '';
-        if ($author === '' || mb_strlen($author) > 100) {
-            $errors['author'] = 'Autorul este obligatoriu (cel mult 100 de caractere).';
-        }
-        $rating = $data['rating'] ?? null;
-        if (!is_int($rating) || $rating < 1 || $rating > 5) {
-            $errors['rating'] = 'Nota trebuie să fie un număr întreg între 1 și 5.';
-        }
-        $product = $this->products->find((int) ($data['productId'] ?? 0));
-        if (!$product) {
-            $errors['productId'] = 'Produsul indicat nu există.';
-        }
-        if ($errors) {
-            return $errors;
-        }
-
         $comment = is_string($data['comment'] ?? null) ? trim($data['comment']) : '';
+        $rating = is_int($data['rating'] ?? null) ? $data['rating'] : 0; // 0 = invalid
         $review->setAuthor($author)
             ->setRating($rating)
             ->setComment($comment === '' ? null : $comment)
-            ->setProduct($product);
-        return [];
+            ->setProduct($this->products->find((int) ($data['productId'] ?? 0)));
+        $errors = [];
+        foreach ($this->validator->validate($review) as $violation) {
+            $errors[$violation->getPropertyPath()] = $violation->getMessage();
+        }
+        return $errors;
     }
 }
