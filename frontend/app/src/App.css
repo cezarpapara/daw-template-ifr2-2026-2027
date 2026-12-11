@@ -137,7 +137,6 @@ button {
   font-size: 0.9rem;
 }
 
-<<<<<<< HEAD
 .info-card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -155,7 +154,6 @@ button {
 .form-error { color: #b42318; margin: 0; font-size: 0.9rem; }
 .form-success { color: #2e7d32; font-weight: bold; }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
-=======
 /* ---------------- Algoritmi (Proiectarea algoritmilor) ---------------- */
 .header nav {
   flex-wrap: wrap;
@@ -294,4 +292,3 @@ button:disabled {
 .table-scroll {
   overflow-x: auto;
 }
->>>>>>> main
