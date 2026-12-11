@@ -3,14 +3,11 @@ import HomePage from './pages/HomePage.jsx'
 import CategoriesPage from './pages/CategoriesPage.jsx'
 import ProductsPage from './pages/ProductsPage.jsx'
 import ProductDetailsPage from './pages/ProductDetailsPage.jsx'
-<<<<<<< HEAD
 import AboutPage from './pages/AboutPage.jsx'
 import ContactPage from './pages/ContactPage.jsx'
-=======
 import SortingPage from './pages/SortingPage.jsx'
 import SearchPage from './pages/SearchPage.jsx'
 import ComplexityPage from './pages/ComplexityPage.jsx'
->>>>>>> main
 import './App.css'
 
 // Structura comuna a tuturor paginilor: meniul de sus + pagina curenta
@@ -23,15 +20,12 @@ function App() {
           <NavLink to="/" end>Acasa</NavLink>
           <NavLink to="/categorii">Categorii</NavLink>
           <NavLink to="/produse">Produse</NavLink>
-<<<<<<< HEAD
           <NavLink to="/despre">Despre</NavLink>
           <NavLink to="/contact">Contact</NavLink>
-=======
           {/* Proiectarea algoritmilor */}
           <NavLink to="/sortare">Sortare</NavLink>
           <NavLink to="/cautare">Cautare</NavLink>
           <NavLink to="/complexitate">Complexitate</NavLink>
->>>>>>> main
         </nav>
       </header>
 
@@ -42,14 +36,11 @@ function App() {
           <Route path="/categorii" element={<CategoriesPage />} />
           <Route path="/produse" element={<ProductsPage />} />
           <Route path="/produse/:id" element={<ProductDetailsPage />} />
-<<<<<<< HEAD
           <Route path="/despre" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
-=======
           <Route path="/sortare" element={<SortingPage />} />
           <Route path="/cautare" element={<SearchPage />} />
           <Route path="/complexitate" element={<ComplexityPage />} />
->>>>>>> main
           <Route path="*" element={<p>Pagina nu exista.</p>} />
         </Routes>
       </main>
