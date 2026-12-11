@@ -1,2 +1,4 @@
 # Datele bazei de date (fiecare student are baza lui de date, nu se urca pe GitHub)
 /docker/postgres/data/
+
+.env.local
