@@ -1,5 +1,11 @@
 <?php
+<<<<<<< HEAD
 namespace App\Controller;
+=======
+
+namespace App\Controller;
+
+>>>>>>> main
 use App\Entity\Review;
 use App\Repository\ProductRepository;
 use App\Repository\ReviewRepository;
@@ -11,22 +17,43 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+<<<<<<< HEAD
 #[OA\Tag(name: 'Reviews')]
 final class ReviewController extends AbstractController
 {
     private const EXAMPLE = ['author' => 'Ana Popescu', 'rating' => 5,
         'comment' => 'Recomand!', 'productId' => 1];
+=======
+
+#[OA\Tag(name: 'Reviews')]
+final class ReviewController extends AbstractController
+{
+    private const EXAMPLE = [
+        'author' => 'Ana Popescu',
+        'rating' => 5,
+        'comment' => 'Recomand!',
+        'productId' => 1
+    ];
+>>>>>>> main
     public function __construct(
         private EntityManagerInterface $em,
         private ReviewRepository $reviews,
         private ProductRepository $products,
+<<<<<<< HEAD
     ) {
     }
+=======
+    ) {}
+>>>>>>> main
     #[Route('/api/reviews', methods: ['GET'])]
     public function list(): JsonResponse
     {
         $items = $this->reviews->findBy([], ['createdAt' => 'DESC']);
+<<<<<<< HEAD
         return $this->json(array_map(fn (Review $r) => $r->toArray(), $items));
+=======
+        return $this->json(array_map(fn(Review $r) => $r->toArray(), $items));
+>>>>>>> main
     }
     #[Route('/api/reviews/{id<\d+>}', methods: ['GET'])] // {id<\d+>}: doar cifre
     public function show(int $id): JsonResponse
@@ -45,7 +72,11 @@ final class ReviewController extends AbstractController
             return $this->json(['error' => 'Produsul nu există.'], 404);
         }
         $items = $this->reviews->findBy(['product' => $product], ['createdAt' => 'DESC']);
+<<<<<<< HEAD
         return $this->json(array_map(fn (Review $r) => $r->toArray(), $items));
+=======
+        return $this->json(array_map(fn(Review $r) => $r->toArray(), $items));
+>>>>>>> main
     }
     #[Route('/api/reviews', methods: ['POST'])]
     #[OA\RequestBody(content: new OA\JsonContent(example: self::EXAMPLE))]
@@ -57,8 +88,12 @@ final class ReviewController extends AbstractController
             return $this->json(['errors' => $errors], 400);
         }
         $this->em->persist($review); // obiect nou, de salvat
+<<<<<<< HEAD
         $this->em->flush();
         // trimite INSERT la PostgreSQL
+=======
+        $this->em->flush(); // trimite INSERT la PostgreSQL
+>>>>>>> main
         return $this->json($review->toArray(), 201);
     }
     #[Route('/api/reviews/{id<\d+>}', methods: ['PUT'])]
@@ -118,4 +153,8 @@ final class ReviewController extends AbstractController
             ->setProduct($product);
         return [];
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> main

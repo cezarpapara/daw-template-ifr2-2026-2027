@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # DAW – Template de laborator: Symfony (backend) + React (frontend) pe Docker
 
 Laboratorul **Dezvoltarea aplicațiilor web** · Informatică IFR, anul 2 · 2026–2027
@@ -11,151 +12,52 @@ Cadru didactic (curs, laborator, examen): Asist. univ. drd. asoc. Cezar-Marian P
 
 Proiectul este format din două aplicații separate, care comunică prin API:
 >>>>>>> 1f72f12 (refactor projectt)
+=======
+# Template de proiect – Dezvoltarea Aplicațiilor Web (IFR)
 
-Acest proiect conține **două aplicații separate, care comunică între ele**, exact cum se lucrează în industrie:
+Proiect de pornire pentru laboratorul disciplinei **Dezvoltarea Aplicațiilor Web**, Informatică, frecvență redusă (IFR), anul II, Facultatea de Științe, Universitatea „Vasile Alecsandri” din Bacău, anul universitar 2026–2027.
+>>>>>>> main
 
-- **Backend** (partea de server): un API scris în **PHP Symfony**, care lucrează cu o bază de date **PostgreSQL**.
-- **Frontend** (interfața din browser): o aplicație **React**, care cere date de la backend și le afișează.
+Cadru didactic (curs, laborator, examen): Asist. univ. drd. asoc. Cezar-Marian Papară
+
+Proiectul este format din două aplicații separate, care comunică prin API:
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 Ambele rulează în **containere Docker**, deci nu trebuie să instalați PHP, Node.js sau PostgreSQL pe calculator.
+=======
+- **backend** – PHP Symfony, cu bază de date PostgreSQL;
+- **frontend** – React.
+>>>>>>> main
 
-```
-Browser ──► Frontend React          ──► Backend Symfony (prin Nginx) ──► Baza de date PostgreSQL
-            http://localhost:5173       http://localhost:8080             localhost:5432
-            container: daw-react        containere: daw-nginx, daw-php    container: daw-postgres
-```
+Totul rulează în containere Docker; nu este nevoie să instalați PHP, Node.js sau PostgreSQL pe calculator.
 
----
-
-## Cuprins
-
-1. [Tehnologii folosite](#1-tehnologii-folosite)
-2. [Contul de GitHub](#2-contul-de-github)
-3. [Programele de instalat](#3-programele-de-instalat)
-4. [Clonarea proiectului](#4-clonarea-proiectului)
-5. [Prima pornire a backend-ului](#5-prima-pornire-a-backend-ului)
-6. [Prima pornire a frontend-ului](#6-prima-pornire-a-frontend-ului)
-7. [Cum lucrați de la o oră la alta](#7-cum-lucrați-de-la-o-oră-la-alta)
-8. [Baza de date](#8-baza-de-date)
-9. [Fișierele .env și .env.local](#9-fișierele-env-și-envlocal)
-10. [API-ul: cererile de exemplu](#10-api-ul-cererile-de-exemplu)
-11. [Structura proiectului](#11-structura-proiectului)
-12. [Comenzi utile și probleme frecvente](#12-comenzi-utile-și-probleme-frecvente)
-13. [Opțional: un proiect nou, de la zero](#13-opțional-un-proiect-nou-de-la-zero)
-14. [Documentație și tutoriale](#14-documentație-și-tutoriale)
-
----
-
-## 1. Tehnologii folosite
-
-| Partea | Tehnologie | Versiune | La ce folosește |
-|---|---|---|---|
-| Backend | PHP | 8.5 | limbajul în care este scris backend-ul |
-| Backend | Symfony | 8.1 | framework-ul PHP (rute, controllere, configurare) |
-| Backend | Doctrine ORM + Migrations | 3.6 / 4.0 | lucrul cu baza de date prin clase PHP (entități) |
-| Backend | NelmioApiDocBundle (Swagger) | 5 | documentația API, vizibilă în browser |
-| Backend | NelmioCorsBundle | 2 | permite frontend-ului să apeleze API-ul |
-| Server web | Nginx | 1.30 | primește cererile HTTP și le trimite la PHP |
-| Bază de date | PostgreSQL | 18 | păstrează datele (tabele) |
-| Frontend | React | 19 | biblioteca pentru interfața din browser |
-| Frontend | React Router | 8 | mai multe pagini în aplicația React |
-| Frontend | Vite | 8 | serverul de dezvoltare pentru React |
-| Frontend | Node.js | 24 (LTS) | rulează Vite și instalează pachetele (npm) |
-| Infrastructură | Docker + Docker Compose | – | rulează toate cele de mai sus în containere |
-| Versionare | Git + GitHub | – | salvarea și partajarea codului |
-
----
-
-## 2. Contul de GitHub
-
-Codul îl vom ține pe **GitHub**. Faceți-vă un cont aici: https://github.com/signup
-
-- Folosiți un **username clar, cu numele vostru**, de forma `prenume-nume` (de exemplu `ion-popescu`). GitHub nu acceptă punct în username, așa că folosiți cratimă.
-- În profil (**Settings → Public profile → Name**) treceți **numele complet**, ca să știu al cui este proiectul.
-- Folosiți o adresă de e-mail pe care o verificați.
-
----
-
-## 3. Programele de instalat
-
-> Instalați programele **în ordinea de mai jos**. Cu ele puteți rula tot proiectul.
-
-### 3.1 Docker Desktop (obligatoriu)
-
-**Ce este:** programul care pornește **containerele**. Un container este un fel de „mini-calculator” Linux, izolat, în care rulează o singură aplicație (Nginx, PHP, PostgreSQL sau React). Datorită lui, proiectul merge la fel pe orice calculator.
-
-**Descărcare (ultima versiune):** https://www.docker.com/products/docker-desktop/
-**Tutorial (ce este Docker):** https://www.youtube.com/watch?v=pTFZFxd4hOI
-
-#### Pe Windows: WSL 2 sau Hyper-V?
-
-Docker Desktop are nevoie de o mașină virtuală Linux și o poate porni în două feluri:
-
-| | **Hyper-V** | **WSL 2** |
-|---|---|---|
-| Pe ce Windows merge | doar **Pro, Enterprise, Education** | toate, **inclusiv Home** |
-| Recomandarea mea | **dacă aveți Windows Pro/Education** (eu așa am lucrat, a mers cel mai stabil) | **dacă aveți Windows Home** |
-
-Cum aflați ce Windows aveți: **Settings → System → About → Windows specifications → Edition**.
-
-**Pasul comun (pentru ambele variante): virtualizarea trebuie să fie activată**
-
-1. Deschideți **Task Manager** (Ctrl + Shift + Esc) → **Performance** → **CPU**.
-2. În dreapta jos trebuie să scrie **Virtualization: Enabled**.
-3. Dacă scrie **Disabled**, trebuie activată din **BIOS/UEFI**: reporniți calculatorul, intrați în BIOS (de obicei tasta F2, F10, Del sau Esc la pornire, depinde de laptop) și activați opțiunea **Intel Virtualization Technology (VT-x)** sau, la procesoarele AMD, **SVM Mode / AMD-V**. Salvați și reporniți.
-
-**Varianta A – Hyper-V (Windows Pro / Enterprise / Education)**
-
-1. Apăsați tasta Windows și căutați **„Turn Windows features on or off”** (în română: **„Activare sau dezactivare caracteristici Windows”**).
-2. Bifați **Hyper-V** (cu toate sub-opțiunile) și **Containers**, apoi **OK** și reporniți calculatorul.
-3. Rulați installer-ul Docker Desktop. La ecranul **Configuration**, **DEBIFAȚI** opțiunea **„Use WSL 2 instead of Hyper-V (recommended)”**.
-4. Terminați instalarea și reporniți dacă vi se cere.
-
-**Varianta B – WSL 2 (orice Windows, inclusiv Home)**
-
-1. Deschideți **PowerShell ca administrator** (click dreapta pe Start → **Terminal (Admin)**) și scrieți:
-
-   ```powershell
-   wsl --install
-   ```
-
-   Comanda activează WSL (Windows Subsystem for Linux) și instalează **Ubuntu**.
-2. **Reporniți** calculatorul. La repornire se deschide Ubuntu și vă cere un **username** și o **parolă** (pentru Linux, le alegeți voi).
-3. Verificați (tot în PowerShell):
-
-   ```powershell
-   wsl --version     # trebuie sa afiseze versiunea WSL (minim 2.1.5)
-   wsl -l -v         # trebuie sa apara Ubuntu, cu VERSION 2
-   wsl --update      # actualizeaza WSL, daca e nevoie
-   ```
-
-4. Rulați installer-ul Docker Desktop. La ecranul **Configuration**, **LĂSAȚI BIFAT** **„Use WSL 2 instead of Hyper-V (recommended)”**.
-5. După instalare, opțional: Docker Desktop → **Settings → Resources → WSL integration** → activați **Ubuntu**.
-
-**Pe macOS:** descărcați varianta potrivită procesorului (**Apple Silicon** sau **Intel**) și instalați normal.
-
-**Verificare:** deschideți Docker Desktop (să scrie „Engine running”), apoi într-un terminal:
+## Pornire rapidă
 
 ```bash
-docker --version
-docker compose version
+git clone https://github.com/cezarpapara/daw-template-ifr2-2026-2027.git
+cd daw-template-ifr2-2026-2027
+git checkout -b nume.prenume
+git push -u origin nume.prenume
 ```
 
-### 3.2 Git și Git Bash (obligatoriu)
+Pașii pentru prima pornire a containerelor, modul de lucru cu Git și structura proiectului sunt descriși în documentul **Metodologie de lucru și template de proiect** și în îndrumarele de laborator, disponibile pe grupul Microsoft Teams al disciplinei.
 
-**Ce este:** Git salvează istoricul codului vostru și îl trimite pe GitHub. Pe Windows vine împreună cu **Git Bash**, un terminal în care merg comenzile din acest ghid.
+## Modulul Algoritmi – Proiectarea algoritmilor
 
-**Descărcare:** https://git-scm.com/downloads
-**Tutorial:** https://www.youtube.com/watch?v=8JJ101D3knE
+Același proiect este folosit și la laboratorul disciplinei **Proiectarea algoritmilor** (Informatică IFR, anul II). Modulul de algoritmi nu folosește baza de date și se află în:
 
-După instalare, spuneți-i lui Git cine sunteți (o singură dată, în Git Bash):
+- `backend/app/src/Algorithm/` – algoritmii (sortare, căutare), contorul de operații și generatorul de date;
+- `backend/app/src/Controller/SortController.php`, `SearchController.php` – API-ul (`/api/algorithms/...`, documentat în Swagger);
+- `frontend/app/src/pages/` – paginile **Sortare**, **Căutare** și **Complexitate**.
+
+O metodă nouă de sortare se adaugă creând în `backend/app/src/Algorithm/Sort/` o clasă care implementează `SortAlgorithmInterface`; ea apare automat în API și în interfață. Toți algoritmii se verifică cu:
 
 ```bash
-git config --global user.name "Prenume Nume"
-git config --global user.email "adresa@exemplu.com"
+docker exec -it daw-php php bin/console app:algoritmi:verifica
 ```
 
+<<<<<<< HEAD
 ### 3.3 Visual Studio Code (obligatoriu)
 
 **Ce este:** editorul în care scriem codul.
@@ -518,3 +420,6 @@ git push -u origin nume.prenume
 
 Pașii pentru prima pornire a containerelor, modul de lucru cu Git și structura proiectului sunt descriși în documentul **Metodologie de lucru și template de proiect** și în îndrumarele de laborator, disponibile pe grupul Microsoft Teams al disciplinei.
 >>>>>>> 1f72f12 (refactor projectt)
+=======
+Detaliile sunt în îndrumarul de laborator al disciplinei, disponibil pe grupul Microsoft Teams.
+>>>>>>> main
