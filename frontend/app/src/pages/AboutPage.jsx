@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Card from '../components/Card';
 import PageTitle from '../components/PageTitle';
 
@@ -15,12 +16,15 @@ const sections = [
 ];
 
 export default function AboutPage() {
+  const [count, setCount] = useState(0);
+
   return (
     <section>
       <PageTitle
         title="Despre proiect"
         subtitle="Arhitectura și tehnologiile folosite în aplicație."
       />
+
       <div className="info-card-grid">
         {sections.map((section) => (
           <Card
@@ -31,6 +35,15 @@ export default function AboutPage() {
             imageAlt={section.imageAlt}
           />
         ))}
+      </div>
+
+      <div>
+        <button type="button" onClick={() => setCount((prev) => prev + 1)}>
+          Contor: {count}
+        </button>
+        <button type="button" onClick={() => setCount(0)}>
+          Resetează
+        </button>
       </div>
     </section>
   );
