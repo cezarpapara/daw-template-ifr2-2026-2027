@@ -12,6 +12,7 @@ import HuffmanPage from './pages/HuffmanPage.jsx'
 import HammingPage from './pages/HammingPage.jsx'
 import OptimizationPage from './pages/OptimizationPage.jsx'
 import './App.css'
+import AlgorithmProjectPage from './pages/AlgorithmProjectPage.jsx'
 
 // Structura comuna a tuturor paginilor: meniul de sus + pagina curenta
 function App() {
@@ -24,6 +25,7 @@ function App() {
           <NavLink to="/categorii">Categorii</NavLink>
           <NavLink to="/produse">Produse</NavLink>
           <NavLink to="/biblioteca">Biblioteca</NavLink>
+          <NavLink to="/proiect-algoritmi">Proiect PA</NavLink>
           {/* Proiectarea algoritmilor */}
           <NavLink to="/sortare">Sortare</NavLink>
           <NavLink to="/cautare">Cautare</NavLink>
@@ -43,6 +45,7 @@ function App() {
           <Route path="/produse" element={<ProductsPage />} />
           <Route path="/produse/:id" element={<ProductDetailsPage />} />
           <Route path="/biblioteca" element={<BooksPage />} />
+          <Route path="/proiect-algoritmi" element={<AlgorithmProjectPage />} />
           <Route path="/sortare" element={<SortingPage />} />
           <Route path="/cautare" element={<SearchPage />} />
           <Route path="/complexitate" element={<ComplexityPage />} />

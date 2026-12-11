@@ -1,0 +1,135 @@
+
+.algorithm-project-page {
+  display: grid;
+  gap: 24px;
+}
+
+.algorithm-project-hero {
+  padding: 32px;
+  border-radius: 20px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1f2937, #4338ca);
+  box-shadow: 0 16px 40px rgba(31, 41, 55, 0.18);
+}
+
+.algorithm-project-label {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #c7d2fe;
+}
+
+.algorithm-project-hero h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+}
+
+.algorithm-project-hero h2 {
+  margin: 4px 0 12px;
+  font-size: clamp(1.15rem, 3vw, 1.65rem);
+  font-weight: 600;
+  color: #e0e7ff;
+}
+
+.algorithm-project-hero > p:last-of-type {
+  max-width: 720px;
+  margin-bottom: 24px;
+  line-height: 1.65;
+}
+
+.algorithm-project-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.algorithm-project-stats div {
+  min-width: 105px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.algorithm-project-stats strong,
+.algorithm-project-stats span {
+  display: block;
+}
+
+.algorithm-project-stats strong {
+  font-size: 1.45rem;
+}
+
+.algorithm-project-stats span {
+  color: #e0e7ff;
+}
+
+.algorithm-project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.algorithm-project-card,
+.algorithm-project-extra {
+  padding: 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+}
+
+.algorithm-project-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.algorithm-project-card h2,
+.algorithm-project-extra h2 {
+  margin-top: 0;
+  color: #1f2937;
+}
+
+.algorithm-project-card p,
+.algorithm-project-extra p {
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+.algorithm-project-card a,
+.algorithm-project-links a {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  background: #4f46e5;
+}
+
+.algorithm-project-card a {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.algorithm-project-card a:hover,
+.algorithm-project-links a:hover {
+  background: #3730a3;
+}
+
+.algorithm-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .algorithm-project-hero {
+    padding: 24px 20px;
+  }
+
+  .algorithm-project-card,
+  .algorithm-project-extra {
+    padding: 20px;
+  }
+}
