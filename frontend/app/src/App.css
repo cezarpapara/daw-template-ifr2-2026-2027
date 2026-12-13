@@ -295,3 +295,9 @@ button:disabled {
 .form-error { color: #b42318; margin: 0; font-size: 0.9rem; }
 .form-success { color: #2e7d32; font-weight: bold; }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---------------- Jurnal de service auto ---------------- */
+.form-grid label { display: flex; flex-direction: column; gap: 0.25rem; }
+.form-grid .wide { grid-column: 1 / -1; }
+.actions { display: flex; gap: 6px; }
+.total { font-weight: bold; }

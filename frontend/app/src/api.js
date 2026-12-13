@@ -14,9 +14,13 @@ async function request(path, options = {}) {
     return null
   }
 
-  const data = await response.json()
+  const data = await response.json().catch(() => ({}))
   if (!response.ok) {
-    throw new Error(data.error ?? `Eroare ${response.status}`)
+    // Erorile de validare vin ca { errors: { camp: mesaj } }
+    const fields = data.errors ?? {}
+    const error = new Error(Object.values(fields).join(' ') || data.error || `Eroare ${response.status}`)
+    error.fields = fields
+    throw error
   }
   return data
 }
@@ -46,6 +50,18 @@ export const api = {
 
   // DELETE /api/products/{id}
   deleteProduct: (id) => request(`/api/products/${id}`, { method: 'DELETE' }),
+
+  // ---------------- Jurnal de service auto ----------------
+  getVehicles: () => request('/api/vehicles'),
+  getVehicle: (id) => request(`/api/vehicles/${id}`),
+  createVehicle: (v) => request('/api/vehicles', { method: 'POST', body: JSON.stringify(v) }),
+  updateVehicle: (id, v) => request(`/api/vehicles/${id}`, { method: 'PUT', body: JSON.stringify(v) }),
+  deleteVehicle: (id) => request(`/api/vehicles/${id}`, { method: 'DELETE' }),
+
+  getServices: (vehicleId) => request(`/api/vehicles/${vehicleId}/services`),
+  createService: (s) => request('/api/services', { method: 'POST', body: JSON.stringify(s) }),
+  updateService: (id, s) => request(`/api/services/${id}`, { method: 'PUT', body: JSON.stringify(s) }),
+  deleteService: (id) => request(`/api/services/${id}`, { method: 'DELETE' }),
 
   // ---------------- Algoritmi (Proiectarea algoritmilor) ----------------
 
