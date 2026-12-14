@@ -7,6 +7,7 @@ export default function ReviewSection({ productId }) {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState('');
@@ -28,6 +29,7 @@ export default function ReviewSection({ productId }) {
     e.preventDefault();
     setSaving(true);
     setError('');
+    setFieldErrors({});
     setSuccess('');
 
     try {
@@ -43,6 +45,7 @@ export default function ReviewSection({ productId }) {
       setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
       setError(err.message);
+      setFieldErrors(err.fields || {});
     } finally {
       setSaving(false);
     }
@@ -100,7 +103,7 @@ export default function ReviewSection({ productId }) {
         ))}
       </ul>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <h3>Adăugați o recenzie</h3>
 
         <div className="form-field">
@@ -110,8 +113,11 @@ export default function ReviewSection({ productId }) {
             name="author"
             value={form.author}
             onChange={handleChange}
-            required
+            aria-invalid={Boolean(fieldErrors.author)}
           />
+          {fieldErrors.author && (
+            <span className="form-error">{fieldErrors.author}</span>
+          )}
         </div>
 
         <div className="form-field">
@@ -121,6 +127,7 @@ export default function ReviewSection({ productId }) {
             name="rating"
             value={form.rating}
             onChange={handleChange}
+            aria-invalid={Boolean(fieldErrors.rating)}
           >
             {[5, 4, 3, 2, 1].map((n) => (
               <option key={n} value={n}>
@@ -128,6 +135,9 @@ export default function ReviewSection({ productId }) {
               </option>
             ))}
           </select>
+          {fieldErrors.rating && (
+            <span className="form-error">{fieldErrors.rating}</span>
+          )}
         </div>
 
         <div className="form-field">
@@ -138,7 +148,11 @@ export default function ReviewSection({ productId }) {
             value={form.comment}
             onChange={handleChange}
             rows={3}
+            aria-invalid={Boolean(fieldErrors.comment)}
           />
+          {fieldErrors.comment && (
+            <span className="form-error">{fieldErrors.comment}</span>
+          )}
         </div>
 
         <button type="submit" disabled={saving}>
