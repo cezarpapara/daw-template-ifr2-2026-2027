@@ -10,6 +10,7 @@ export default function ReviewSection({ productId }) {
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
 
   useEffect(() => {
     setLoading(true);
@@ -28,6 +29,7 @@ export default function ReviewSection({ productId }) {
     e.preventDefault();
     setSaving(true);
     setError('');
+    setFieldErrors({});
     try {
       const created = await createReview({
         author: form.author,
@@ -41,6 +43,7 @@ export default function ReviewSection({ productId }) {
 setTimeout(() => setSuccess(''), 3000);
     } catch (err) {
       setError(err.message);
+      setFieldErrors(err.fields || {});
     } finally {
       setSaving(false);
     }
@@ -86,25 +89,34 @@ setTimeout(() => setSuccess(''), 3000);
         ))}
       </ul>
 
-      <form onSubmit={handleSubmit}>
-        <h3>Adăugați o recenzie</h3>
+<form onSubmit={handleSubmit} noValidate>
+          <h3>Adăugați o recenzie</h3>
         <label>
           Numele vostru
           <input name="author" value={form.author}
-            onChange={handleChange} required />
+            onChange={handleChange} 
+            aria-invalid={!!fieldErrors.author}
+            required />
+            {fieldErrors.author && <span className="error">{fieldErrors.author}</span>}
         </label>
         <label>
           Nota
-          <select name="rating" value={form.rating} onChange={handleChange}>
-            {[5, 4, 3, 2, 1].map((n) => (
-              <option key={n} value={n}>{n}</option>
-            ))}
-          </select>
+ <select name="rating" value={form.rating}
+    onChange={handleChange}
+    aria-invalid={!!fieldErrors.rating}>
+    {[5, 4, 3, 2, 1].map((n) => (
+        <option key={n} value={n}>{n}</option>
+    ))}
+</select>
+          {fieldErrors.rating && <span className="error">{fieldErrors.rating}</span>}
         </label>
         <label>
           Comentariu (opțional)
           <textarea name="comment" value={form.comment}
-            onChange={handleChange} rows={3} />
+            onChange={handleChange}
+             aria-invalid={!!fieldErrors.comment}
+              rows={3} />
+            {fieldErrors.comment && <span className="error">{fieldErrors.comment}</span>}
         </label>
         <button type="submit" disabled={saving}>
           {saving ? 'Se trimite...' : 'Trimite recenzia'}

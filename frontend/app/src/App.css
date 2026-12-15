@@ -183,3 +183,6 @@ button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+.reviews [aria-invalid="true"] {
+    border: 2px solid red;
+}
