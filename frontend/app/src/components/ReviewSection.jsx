@@ -61,7 +61,7 @@ setTimeout(() => setSuccess(''), 3000);
 
   return (
     <section className="reviews">
-      <h2>Recenzii ({reviews.length})</h2>
+<h2>Părerile clienților ({reviews.length})</h2>
       {reviews.length > 0 && (
   <p>
     Nota medie: {(reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)} din 5
