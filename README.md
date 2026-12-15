@@ -1,39 +1,27 @@
-# Template de proiect – Dezvoltarea Aplicațiilor Web (IFR)
+# Sistem de gestionare programări — Proiect DAW 2026–2027
 
-Proiect de pornire pentru laboratorul disciplinei **Dezvoltarea Aplicațiilor Web**, Informatică, frecvență redusă (IFR), anul II, Facultatea de Științe, Universitatea „Vasile Alecsandri” din Bacău, anul universitar 2026–2027.
+Aplicație web full-stack pentru gestionarea produselor, recenziilor și a programărilor clienților. Modulul propriu de programări permite adăugarea, listarea, filtrarea după status, căutarea, editarea și ștergerea programărilor, cu validare server-side în Symfony și mesaje de eroare/confirmare în React.
 
-Cadru didactic (curs, laborator, examen): Asist. univ. drd. asoc. Cezar-Marian Papară
+## Tehnologii
+Symfony 8 (PHP 8.5), PostgreSQL 18, Doctrine ORM, Symfony Validator, React 19 + Vite, Docker Compose.
 
-Proiectul este format din două aplicații separate, care comunică prin API:
+## Rulare
+1. `git clone https://github.com/cezarpapara/daw-template-ifr2-2026-2027.git`
+2. `git checkout bujor.richard`
+3. `docker compose -f backend/compose.yaml up -d --build`
+4. `docker compose -f frontend/compose.yaml up -d --build`
+5. `docker exec -it daw-php composer install`
+6. `docker exec -it daw-php php bin/console doctrine:migrations:migrate`
+7. Date de exemplu: `backend/app/sql/date-exemplu.sql` (rulat în DBeaver)
+8. Interfață: http://localhost:5173 | Documentație API (Swagger): http://localhost:8080/api/doc
 
-- **backend** – PHP Symfony, cu bază de date PostgreSQL;
-- **frontend** – React.
+## Captură de ecran
+![Pagina de programări](docs/capturi/programari.png)
 
-Totul rulează în containere Docker; nu este nevoie să instalați PHP, Node.js sau PostgreSQL pe calculator.
+## Audit Lighthouse (Desktop, `/programari`)
+- **Înainte:** Performance: 59 | Accessibility: 100 | Best Practices: 100 | SEO: 82
+- **După:** Performance: 60 | Accessibility: 100 | Best Practices: 100 | SEO: 91
+- **Îmbunătățiri aplicate:** adăugat `lang="ro"` și `<meta name="description">` în `index.html`, adăugat `<title>` dedicat în paginile React, etichete `<label>` și `aria-invalid` pe toate câmpurile de formular.
 
-## Pornire rapidă
-
-```bash
-git clone https://github.com/cezarpapara/daw-template-ifr2-2026-2027.git
-cd daw-template-ifr2-2026-2027
-git checkout -b nume.prenume
-git push -u origin nume.prenume
-```
-
-Pașii pentru prima pornire a containerelor, modul de lucru cu Git și structura proiectului sunt descriși în documentul **Metodologie de lucru și template de proiect** și în îndrumarele de laborator, disponibile pe grupul Microsoft Teams al disciplinei.
-
-## Modulul Algoritmi – Proiectarea algoritmilor
-
-Același proiect este folosit și la laboratorul disciplinei **Proiectarea algoritmilor** (Informatică IFR, anul II). Modulul de algoritmi nu folosește baza de date și se află în:
-
-- `backend/app/src/Algorithm/` – algoritmii (sortare, căutare), contorul de operații și generatorul de date;
-- `backend/app/src/Controller/SortController.php`, `SearchController.php` – API-ul (`/api/algorithms/...`, documentat în Swagger);
-- `frontend/app/src/pages/` – paginile **Sortare**, **Căutare** și **Complexitate**.
-
-O metodă nouă de sortare se adaugă creând în `backend/app/src/Algorithm/Sort/` o clasă care implementează `SortAlgorithmInterface`; ea apare automat în API și în interfață. Toți algoritmii se verifică cu:
-
-```bash
-docker exec -it daw-php php bin/console app:algoritmi:verifica
-```
-
-Detaliile sunt în îndrumarul de laborator al disciplinei, disponibil pe grupul Microsoft Teams.
+## Autor
+Bujor Richard — Informatică IFR, anul II (proiect individual).

@@ -66,6 +66,7 @@ function ProductsPage() {
 
   return (
     <>
+      <title>Produse — Proiect DAW</title>
       <h1>Produse</h1>
 
       {error && <div className="status status-error">{error}</div>}
