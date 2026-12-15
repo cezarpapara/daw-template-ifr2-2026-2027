@@ -3,6 +3,7 @@ import HomePage from './pages/HomePage.jsx'
 import CategoriesPage from './pages/CategoriesPage.jsx'
 import ProductsPage from './pages/ProductsPage.jsx'
 import ProductDetailsPage from './pages/ProductDetailsPage.jsx'
+import AppointmentsPage from './pages/AppointmentsPage'
 import SortingPage from './pages/SortingPage.jsx'
 import SearchPage from './pages/SearchPage.jsx'
 import ComplexityPage from './pages/ComplexityPage.jsx'
@@ -22,6 +23,7 @@ function App() {
           <NavLink to="/" end>Acasa</NavLink>
           <NavLink to="/categorii">Categorii</NavLink>
           <NavLink to="/produse">Produse</NavLink>
+          <NavLink to="/programari">Programări</NavLink>
           {/* Proiectarea algoritmilor */}
           <NavLink to="/sortare">Sortare</NavLink>
           <NavLink to="/cautare">Cautare</NavLink>
@@ -42,6 +44,7 @@ function App() {
           <Route path="*" element={<p>Pagina nu exista.</p>} />
           <Route path="/despre" element={<AboutPage/>} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/programari" element={<AppointmentsPage />} />
         </Routes>
       </main>
     </>

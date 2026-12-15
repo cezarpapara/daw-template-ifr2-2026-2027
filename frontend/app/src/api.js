@@ -105,3 +105,52 @@ export async function deleteReview(id) {
   });
   if (!res.ok) throw await reviewError(res);
 }
+
+// --- Programări (Proiect DAW) ---
+const APPOINTMENTS_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8080')
+  .replace(/\/+$/, '')
+  .replace(/\/api$/, '');
+
+async function appointmentError(res) {
+  const body = await res.json().catch(() => ({}));
+  const fields = body.errors || {};
+  const message =
+    Object.values(fields).join(' ') || body.error || `Eroare ${res.status}`;
+  const error = new Error(message);
+  error.fields = fields;
+  return error;
+}
+
+export async function getAppointments(status = '') {
+  const query = status ? `?status=${encodeURIComponent(status)}` : '';
+  const res = await fetch(`${APPOINTMENTS_BASE}/api/appointments${query}`);
+  if (!res.ok) throw await appointmentError(res);
+  return res.json();
+}
+
+export async function createAppointment(data) {
+  const res = await fetch(`${APPOINTMENTS_BASE}/api/appointments`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw await appointmentError(res);
+  return res.json();
+}
+
+export async function updateAppointment(id, data) {
+  const res = await fetch(`${APPOINTMENTS_BASE}/api/appointments/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw await appointmentError(res);
+  return res.json();
+}
+
+export async function deleteAppointment(id) {
+  const res = await fetch(`${APPOINTMENTS_BASE}/api/appointments/${id}`, {
+    method: 'DELETE',
+  });
+  if (!res.ok) throw await appointmentError(res);
+}

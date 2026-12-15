@@ -327,3 +327,70 @@ button:disabled {
 [aria-invalid="true"] {
   border: 2px solid #b42318;
 }
+
+/* --- Pagina Programări (Proiect DAW) --- */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+}
+
+.appointment-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.appointment-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.appointment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: #e8f0fe;
+  color: #174ea6;
+}
+
+.btn-secondary {
+  background: #5f6368;
+  color: #ffffff;
+}
+
+.btn-danger {
+  background: #b42318;
+  color: #ffffff;
+}
+
+.form-success {
+  color: #067647;
+  font-weight: 600;
+}
+
+.form-error {
+  color: #b42318;
+  font-size: 0.9rem;
+}
