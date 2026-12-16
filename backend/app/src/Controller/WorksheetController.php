@@ -47,14 +47,13 @@ class WorksheetController extends AbstractController
         $grade = $data['grade'] ?? null;
         $chapter = $data['chapter'] ?? '';
 
-        if (!is_string($title) || trim($title) === ''
-            || !is_int($grade) || $grade < 5 || $grade > 8
-            || !is_string($chapter) || trim($chapter) === '') {
+               $error = $this->validateData($data);
+
+        if ($error !== null) {
             return $this->json([
-                'error' => 'Verificați titlul, clasa și capitolul.'
+                'error' => $error
             ], 400);
         }
-
         $worksheet = new Worksheet();
         $worksheet->setTitle(trim($title));
         $worksheet->setGrade($grade);
@@ -97,11 +96,11 @@ class WorksheetController extends AbstractController
         $grade = $data['grade'] ?? null;
         $chapter = $data['chapter'] ?? '';
 
-        if (!is_string($title) || trim($title) === ''
-            || !is_int($grade) || $grade < 5 || $grade > 8
-            || !is_string($chapter) || trim($chapter) === '') {
+               $error = $this->validateData($data);
+
+        if ($error !== null) {
             return $this->json([
-                'error' => 'Verificați titlul, clasa și capitolul.'
+                'error' => $error
             ], 400);
         }
 
@@ -137,5 +136,42 @@ class WorksheetController extends AbstractController
         return $this->json([
             'message' => 'Fișa a fost ștearsă cu succes!'
         ], 200);
+    }
+        private function validateData(array $data): ?string
+    {
+        $title = $data['title'] ?? '';
+        $grade = $data['grade'] ?? null;
+        $chapter = $data['chapter'] ?? '';
+        $description = $data['description'] ?? null;
+        $pdfUrl = $data['pdfUrl'] ?? null;
+
+        if (!is_string($title) || trim($title) === ''
+            || mb_strlen(trim($title)) > 255) {
+            return 'Titlul este obligatoriu și are maximum 255 de caractere.';
+        }
+
+        if (!is_int($grade) || $grade < 5 || $grade > 8) {
+            return 'Clasa trebuie să fie între 5 și 8.';
+        }
+
+        if (!is_string($chapter) || trim($chapter) === ''
+            || mb_strlen(trim($chapter)) > 150) {
+            return 'Capitolul este obligatoriu și are maximum 150 de caractere.';
+        }
+
+        if ($description !== null && !is_string($description)) {
+            return 'Descrierea trebuie să fie un text.';
+        }
+
+        if ($pdfUrl !== null && (
+            !is_string($pdfUrl)
+            || mb_strlen($pdfUrl) > 500
+            || !filter_var($pdfUrl, FILTER_VALIDATE_URL)
+            || !in_array(parse_url($pdfUrl, PHP_URL_SCHEME), ['http', 'https'], true)
+        )) {
+            return 'Introduceți o adresă PDF validă (HTTP sau HTTPS).';
+        }
+
+        return null;
     }
 }
