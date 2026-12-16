@@ -70,4 +70,51 @@ class WorksheetController extends AbstractController
             'message' => 'Fișa a fost adăugată cu succes!'
         ], 201);
     }
+        #[Route('/{id}', requirements: ['id' => '\d+'], methods: ['PUT'])]
+    public function update(
+        int $id,
+        Request $request,
+        WorksheetRepository $repository,
+        EntityManagerInterface $em
+    ): JsonResponse {
+        $worksheet = $repository->find($id);
+
+        if (!$worksheet) {
+            return $this->json([
+                'error' => 'Fișa nu a fost găsită.'
+            ], 404);
+        }
+
+        $data = json_decode($request->getContent(), true);
+
+        if (!is_array($data)) {
+            return $this->json([
+                'error' => 'Date JSON invalide.'
+            ], 400);
+        }
+
+        $title = $data['title'] ?? '';
+        $grade = $data['grade'] ?? null;
+        $chapter = $data['chapter'] ?? '';
+
+        if (!is_string($title) || trim($title) === ''
+            || !is_int($grade) || $grade < 5 || $grade > 8
+            || !is_string($chapter) || trim($chapter) === '') {
+            return $this->json([
+                'error' => 'Verificați titlul, clasa și capitolul.'
+            ], 400);
+        }
+
+        $worksheet->setTitle(trim($title));
+        $worksheet->setGrade($grade);
+        $worksheet->setChapter(trim($chapter));
+        $worksheet->setDescription($data['description'] ?? null);
+        $worksheet->setPdfUrl($data['pdfUrl'] ?? null);
+
+        $em->flush();
+
+        return $this->json([
+            'message' => 'Fișa a fost modificată cu succes!'
+        ]);
+    }
 }
