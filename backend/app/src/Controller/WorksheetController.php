@@ -117,4 +117,25 @@ class WorksheetController extends AbstractController
             'message' => 'Fișa a fost modificată cu succes!'
         ]);
     }
+        #[Route('/{id}', requirements: ['id' => '\d+'], methods: ['DELETE'])]
+    public function delete(
+        int $id,
+        WorksheetRepository $repository,
+        EntityManagerInterface $em
+    ): JsonResponse {
+        $worksheet = $repository->find($id);
+
+        if (!$worksheet) {
+            return $this->json([
+                'error' => 'Fișa nu a fost găsită.'
+            ], 404);
+        }
+
+        $em->remove($worksheet);
+        $em->flush();
+
+        return $this->json([
+            'message' => 'Fișa a fost ștearsă cu succes!'
+        ], 200);
+    }
 }
