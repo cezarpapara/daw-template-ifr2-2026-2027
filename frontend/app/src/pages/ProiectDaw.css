@@ -1,0 +1,43 @@
+.dark-mode {
+    background-color: #181818;
+    min-height: 100vh;
+    color: white;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #121212;
+    padding: 16px 40px;
+}
+
+.navigation a {
+    color: white;
+    text-decoration: none;
+}
+
+.cave-logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.cave-nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.cave-nav-links a:hover,
+.cave-nav-links a.active {
+    color: #d4af37;
+}
+
+.login-button {
+    background-color: #303030;
+    padding: 10px 24px;
+    border-radius: 6px;
+}
+
+.login-button:hover {
+    background-color: #454545;
+}
