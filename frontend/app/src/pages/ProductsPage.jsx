@@ -1,16 +1,27 @@
+<input
+ type="search"
+ placeholder="Caută după nume…"
+ aria-label="Caută produse"
+ value={search}
+ onChange={(event) => setSearch(event.target.value)}
+/>
+
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { api } from '../api.js'
 
-const emptyForm = { name: '', description: '', price: '', categoryId: '' }
-
+const emptyForm = { name: '', description: '', price: '', categoryId: ''}
 // Pagina Produse: lista produselor, adaugare si stergere
 function ProductsPage() {
   const [products, setProducts] = useState([])
   const [categories, setCategories] = useState([])
   const [form, setForm] = useState(emptyForm)
   const [error, setError] = useState(null)
-
+const [search, setSearch] = useState('');
+const term = search.trim().toLowerCase();
+const visibleProducts = products.filter((product) =>
+ product.name.toLowerCase().includes(term)
+);
   function loadProducts() {
     api.getProducts()
       .then((data) => setProducts(data))
@@ -59,6 +70,7 @@ function ProductsPage() {
   }
 
   return (
+  
     <>
       <h1>Produse</h1>
 
@@ -101,11 +113,14 @@ function ProductsPage() {
             </tr>
           </thead>
           <tbody>
-            {products.map((product) => (
+            {visibleProducts.map((product) => (
               <tr key={product.id}>
                 <td><Link to={`/produse/${product.id}`}>{product.name}</Link></td>
                 <td>{product.category.name}</td>
                 <td>{product.price}</td>
+                {visibleProducts.length === 0 && (
+ <p>Niciun produs nu corespunde căutării.</p>
+)}
                 <td>
                   <button className="button-danger" onClick={() => handleDelete(product.id)}>Sterge</button>
                 </td>
