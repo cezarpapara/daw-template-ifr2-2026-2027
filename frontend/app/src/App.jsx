@@ -1,4 +1,4 @@
-import { NavLink, Route, Routes } from 'react-router'
+import { NavLink, Route, Routes, useLocation } from 'react-router'
 import HomePage from './pages/HomePage.jsx'
 import CategoriesPage from './pages/CategoriesPage.jsx'
 import ProductsPage from './pages/ProductsPage.jsx'
@@ -6,8 +6,14 @@ import ProductDetailsPage from './pages/ProductDetailsPage.jsx'
 import './App.css'
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import WorksheetsPage from './pages/WorksheetsPage.jsx';
 // Structura comuna a tuturor paginilor: meniul de sus + pagina curenta
 function App() {
+    const location = useLocation();
+
+  if (location.pathname === '/matefise') {
+    return <WorksheetsPage />;
+  }
   return (
     <>
       <header className="header">
