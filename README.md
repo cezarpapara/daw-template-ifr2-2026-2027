@@ -19,5 +19,42 @@ cd daw-template-ifr2-2026-2027
 git checkout -b nume.prenume
 git push -u origin nume.prenume
 ```
+## Proiect individual – MateFișe
 
+Autor: Săvescu Bianca Marina
+Disciplina: Dezvoltarea aplicațiilor web
+
+### Descriere
+
+MateFișe este o bibliotecă digitală de fișe de
+matematică pentru clasele V–VIII.
+
+### Tehnologii utilizate
+
+- React – frontend
+- Symfony și PHP – backend
+- PostgreSQL – bază de date
+- Doctrine ORM
+- Docker
+- Git și GitHub
+
+### Funcționalități
+
+- Afișarea fișelor din baza de date
+- Adăugarea fișelor
+- Modificarea fișelor
+- Ștergerea cu confirmare
+- Filtrarea după clasă
+- Accesarea documentelor PDF
+- Validarea datelor și mesaje de confirmare
+
+### Accesarea aplicației
+
+- Laboratoare DAW: http://localhost:5173
+- MateFișe: http://localhost:5173/matefise
+
+### Dezvoltări ulterioare
+
+- Încărcarea directă a documentelor PDF
+- Autentificarea utilizatorilor
 Pașii pentru prima pornire a containerelor, modul de lucru cu Git și structura proiectului sunt descriși în documentul **Metodologie de lucru și template de proiect** și în îndrumarele de laborator, disponibile pe grupul Microsoft Teams al disciplinei.

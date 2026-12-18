@@ -1,0 +1,174 @@
+.worksheets {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 30px;
+  background: #faf7f2;
+  color: #354e3e;
+  border-radius: 20px;
+}
+
+.worksheets h1 {
+  background: #476b57;
+  color: white;
+  padding: 30px;
+  border-radius: 16px;
+  font-size: 34px;
+  margin: 0 0 15px;
+}
+
+.worksheets > p {
+  color: #536258;
+  font-size: 17px;
+  margin-bottom: 24px;
+}
+
+.worksheets article {
+  background: white;
+  border: 1px solid #e5e3db;
+  border-left: 7px solid #83a77b;
+  border-radius: 14px;
+  padding: 24px;
+  margin: 20px 0;
+  box-shadow: 0 4px 12px #354e3e0d;
+}
+
+.worksheets article[data-grade="5"] {
+  border-left-color: #83a77b;
+  background: #f3f8f0;
+}
+
+.worksheets article[data-grade="6"] {
+  border-left-color: #cf94a7;
+  background: #fcf2f5;
+}
+
+.worksheets article[data-grade="7"] {
+  border-left-color: #d8ad76;
+  background: #fdf6e9;
+}
+
+.worksheets article[data-grade="8"] {
+  border-left-color: #b19acb;
+  background: #f6f1fb;
+}
+
+.worksheets article h2 {
+  color: #354e3e;
+  font-size: 22px;
+  margin-top: 0;
+}
+
+.worksheets article p {
+  color: #536258;
+  line-height: 1.6;
+}
+
+.worksheets button {
+  background: #476b57;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 18px;
+  margin: 8px 10px 8px 0;
+  cursor: pointer;
+}
+
+.worksheets button:hover {
+  background: #354e3e;
+}
+
+.worksheets article button {
+  background: #dcebd8;
+  color: #354e3e;
+}
+
+.worksheets article button:hover {
+  background: #c6ddc0;
+}
+
+.worksheets article button:last-child {
+  background: #f4dce4;
+  color: #903e50;
+}
+
+.worksheets article button:last-child:hover {
+  background: #ecc3d0;
+}
+
+.worksheets a {
+  color: #35563e;
+  font-weight: 600;
+}
+
+.worksheets label {
+  display: block;
+  font-weight: 600;
+  margin: 14px 0;
+}
+
+.worksheets input,
+.worksheets select,
+.worksheets textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #b9c9b8;
+  border-radius: 9px;
+  background: white;
+  color: #354e3e;
+  font: inherit;
+}
+
+.worksheets input:focus,
+.worksheets select:focus,
+.worksheets textarea:focus {
+  outline: 2px solid #83a77b;
+}
+
+.worksheets > label select {
+  max-width: 280px;
+}
+
+.worksheets textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.worksheets .worksheet-form {
+  background: #e8efe3;
+  border-radius: 14px;
+  padding: 24px;
+  margin: 20px 0;
+}
+
+.worksheets .success {
+  background: #dcebd8;
+  color: #35563e;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+.worksheets .error {
+  background: #f4dce4;
+  color: #903e50;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .worksheets {
+    margin: 10px auto;
+    padding: 15px;
+  }
+
+  .worksheets h1 {
+    font-size: 26px;
+    padding: 20px;
+  }
+
+  .worksheets article {
+    padding: 16px;
+  }
+}

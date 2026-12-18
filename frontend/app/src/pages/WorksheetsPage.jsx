@@ -6,6 +6,7 @@ import {
   updateWorksheet
 } from '../api';
 import WorksheetForm from '../components/WorksheetForm.jsx';
+import './WorksheetsPage.css';
 export default function WorksheetsPage() {
   const [worksheets, setWorksheets] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -114,7 +115,9 @@ async function handleUpdate(data) {
       )}
 
 {filteredWorksheets.map((worksheet) => (
-          <article key={worksheet.id}>
+          <article key={worksheet.id}
+  data-grade={worksheet.grade}
+>
           <h2>{worksheet.title}</h2>
           <p>Clasa: {worksheet.grade}</p>
           <p>Capitol: {worksheet.chapter}</p>
