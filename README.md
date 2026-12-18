@@ -58,3 +58,23 @@ matematică pentru clasele V–VIII.
 - Încărcarea directă a documentelor PDF
 - Autentificarea utilizatorilor
 Pașii pentru prima pornire a containerelor, modul de lucru cu Git și structura proiectului sunt descriși în documentul **Metodologie de lucru și template de proiect** și în îndrumarele de laborator, disponibile pe grupul Microsoft Teams al disciplinei.
+
+## Laboratorul 12 – Audit Lighthouse
+
+| Pagina | Etapa | Performance | Accessibility | Best Practices | SEO |
+|---|---|---:|---:|---:|---:|
+| Acasă | Inițial | 88 | 100 | 100 | 82 |
+| Acasă | După modificări | 93 | 100 | 100 | 100 |
+| Produse | Înainte de corectarea accesibilității | 100 | 89 | 100 | 100 |
+| Produse | După corectare | 100 | 100 | 100 | 100 |
+| Detalii produs | Audit | 72 | 100 | 100 | 100 |
+
+### Îmbunătățiri realizate
+
+- Adăugarea descrierii meta pentru SEO.
+- Crearea fișierului robots.txt.
+- Personalizarea titlului aplicației.
+- Asocierea etichetei cu selectorul de categorii.
+- Adaptarea meniului de navigare la ferestrele înguste.
+
+Scorurile de performanță sunt orientative, deoarece aplicația rulează în modul de dezvoltare Vite. Pentru pagina de detalii a produsului, cererile API au răspuns cu status 200, dar au avut durate de până la 3,42 secunde. Cauza exactă a întârzierii nu a fost stabilită.

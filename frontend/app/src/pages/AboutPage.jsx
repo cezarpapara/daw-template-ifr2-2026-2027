@@ -21,7 +21,7 @@ export default function AboutPage() {
   const [count, setCount] = useState(0);
   return (
     <section>
-      
+   <title>Despre – DAW</title>   
 <PageTitle
   title="Despre proiect"
   subtitle="Aplicație realizată la laboratorul de PW/DAW, 2026–2027."

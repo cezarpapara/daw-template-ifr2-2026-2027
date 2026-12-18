@@ -73,6 +73,7 @@ async function handleUpdate(data) {
 }
   return (
     <section className="worksheets">
+      <title>MateFișe – Biblioteca de matematică</title>
       <h1>MateFișe</h1>
       <p>Bibliotecă de fișe de matematică pentru clasele V–VIII.</p>
       <label>

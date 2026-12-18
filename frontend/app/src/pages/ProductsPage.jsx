@@ -65,6 +65,7 @@ const visibleProducts = products.filter((product) =>
 
   return (
     <>
+    <title>Produse – DAW</title>
       <h1>Produse</h1>
 
       {error && <div className="status status-error">{error}</div>}
@@ -83,7 +84,8 @@ const visibleProducts = products.filter((product) =>
             min="0"
             required
           />
-          <select name="categoryId" value={form.categoryId} onChange={handleChange} required>
+          <label htmlFor="product-category">Categorie</label>
+         <select id="product-category" name="categoryId" value={form.categoryId} onChange={handleChange} required>
             <option value="">Alege categoria</option>
             {categories.map((category) => (
               <option key={category.id} value={category.id}>{category.name}</option>

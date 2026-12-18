@@ -50,7 +50,9 @@ export default function ContactPage() {
     setTouched({});
   }
     return (
+  
     <section>
+      <title>Contact – DAW</title>
       <h1>Contact</h1>
       {sent && <p className="form-success">Mesajul a fost trimis. Mulțumim!</p>}
 

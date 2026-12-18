@@ -14,6 +14,7 @@ function HomePage() {
 
   return (
     <>
+    <title>Acasă – DAW</title>
       <h1>Aplicatie DAW - Dochita Bianca Marina</h1>
       <p className="subtitle">Frontend React conectat la un backend Symfony</p>
 
