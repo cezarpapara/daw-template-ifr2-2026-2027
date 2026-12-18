@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
-import { getWorksheets, createWorksheet, deleteWorksheet } from '../api';
+import {
+  getWorksheets,
+  createWorksheet,
+  deleteWorksheet,
+  updateWorksheet
+} from '../api';
 import WorksheetForm from '../components/WorksheetForm.jsx';
 export default function WorksheetsPage() {
   const [worksheets, setWorksheets] = useState([]);
@@ -7,6 +12,7 @@ export default function WorksheetsPage() {
   const [error, setError] = useState('');
   const [showForm, setShowForm] = useState(false);
 const [success, setSuccess] = useState('');
+const [editingWorksheet, setEditingWorksheet] = useState(null);
 
   useEffect(() => {
     getWorksheets()
@@ -29,6 +35,7 @@ async function handleCreate(data) {
 }
 async function handleDelete(id) {
   if (!window.confirm('Sigur dorești să ștergi această fișă?')) {
+  
     return;
   }
 
@@ -39,6 +46,20 @@ async function handleDelete(id) {
     await deleteWorksheet(id);
     setWorksheets(await getWorksheets());
     setSuccess('Fișa a fost ștearsă cu succes!');
+  } catch (err) {
+    setError(err.message);
+  }
+}
+async function handleUpdate(data) {
+  setError('');
+  setSuccess('');
+
+  try {
+    await updateWorksheet(editingWorksheet.id, data);
+    setWorksheets(await getWorksheets());
+    setEditingWorksheet(null);
+    setShowForm(false);
+    setSuccess('Fișa a fost modificată cu succes!');
   } catch (err) {
     setError(err.message);
   }
@@ -55,8 +76,13 @@ async function handleDelete(id) {
 
 {showForm && (
   <WorksheetForm
-    onSubmit={handleCreate}
-    onCancel={() => setShowForm(false)}
+    key={editingWorksheet?.id ?? 'new'}
+    worksheet={editingWorksheet}
+    onSubmit={editingWorksheet ? handleUpdate : handleCreate}
+    onCancel={() => {
+      setShowForm(false);
+      setEditingWorksheet(null);
+    }}
   />
 )}
 
@@ -74,6 +100,17 @@ async function handleDelete(id) {
           <p>Clasa: {worksheet.grade}</p>
           <p>Capitol: {worksheet.chapter}</p>
           <p>{worksheet.description}</p>
+<button
+  type="button"
+  onClick={() => {
+    setEditingWorksheet(worksheet);
+    setShowForm(true);
+    setError('');
+    setSuccess('');
+  }}
+>
+  Modifică
+</button>
           <button
   type="button"
   onClick={() => handleDelete(worksheet.id)}
