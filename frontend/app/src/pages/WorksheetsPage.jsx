@@ -119,6 +119,17 @@ async function handleUpdate(data) {
           <p>Clasa: {worksheet.grade}</p>
           <p>Capitol: {worksheet.chapter}</p>
           <p>{worksheet.description}</p>
+          {worksheet.pdfUrl && (
+  <p>
+    <a
+      href={worksheet.pdfUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Deschide fișa PDF
+    </a>
+  </p>
+)}
 <button
   type="button"
   onClick={() => {
