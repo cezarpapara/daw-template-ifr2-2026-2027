@@ -11,14 +11,19 @@ class Review
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
+    
     #[ORM\Column]
     private ?int $id = null;
-    #[ORM\Column(length: 100)]
+    #[Assert\NotBlank(message: 'Autorul este obligatoriu.')]
+    #[Assert\Length(max: 100, maxMessage: 'Cel mult {{ limit }} caractere.')]
     private ?string $author = null;
+
     #[ORM\Column]
     private ?int $rating = null;
+
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $comment = null;
+    
     #[ORM\Column]
     private ?\DateTimeImmutable $createdAt = null;
     #[ORM\ManyToOne]
