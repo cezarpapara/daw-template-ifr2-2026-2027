@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getWorksheets, createWorksheet } from '../api';
+import { getWorksheets, createWorksheet, deleteWorksheet } from '../api';
 import WorksheetForm from '../components/WorksheetForm.jsx';
 export default function WorksheetsPage() {
   const [worksheets, setWorksheets] = useState([]);
@@ -23,6 +23,22 @@ async function handleCreate(data) {
     setWorksheets(await getWorksheets());
     setShowForm(false);
     setSuccess('Fișa a fost adăugată cu succes!');
+  } catch (err) {
+    setError(err.message);
+  }
+}
+async function handleDelete(id) {
+  if (!window.confirm('Sigur dorești să ștergi această fișă?')) {
+    return;
+  }
+
+  setError('');
+  setSuccess('');
+
+  try {
+    await deleteWorksheet(id);
+    setWorksheets(await getWorksheets());
+    setSuccess('Fișa a fost ștearsă cu succes!');
   } catch (err) {
     setError(err.message);
   }
@@ -58,6 +74,12 @@ async function handleCreate(data) {
           <p>Clasa: {worksheet.grade}</p>
           <p>Capitol: {worksheet.chapter}</p>
           <p>{worksheet.description}</p>
+          <button
+  type="button"
+  onClick={() => handleDelete(worksheet.id)}
+>
+  Șterge
+</button>
         </article>
       ))}
     </section>
