@@ -83,3 +83,38 @@ export async function deleteReview(id) {
   const res = await fetch(url, { method: 'DELETE' });
   if (!res.ok) throw await reviewError(res);
 }
+const WORKSHEETS_URL = `${REVIEWS_BASE}/api/worksheets`;
+
+export async function getWorksheets() {
+  const res = await fetch(WORKSHEETS_URL);
+  if (!res.ok) throw await reviewError(res);
+  return res.json();
+}
+
+export async function createWorksheet(data) {
+  const res = await fetch(WORKSHEETS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw await reviewError(res);
+  return res.json();
+}
+
+export async function updateWorksheet(id, data) {
+  const res = await fetch(`${WORKSHEETS_URL}/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw await reviewError(res);
+  return res.json();
+}
+
+export async function deleteWorksheet(id) {
+  const res = await fetch(`${WORKSHEETS_URL}/${id}`, {
+    method: 'DELETE',
+  });
+  if (!res.ok) throw await reviewError(res);
+  return res.json();
+}
