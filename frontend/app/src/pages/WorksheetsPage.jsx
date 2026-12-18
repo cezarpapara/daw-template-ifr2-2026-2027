@@ -13,6 +13,7 @@ export default function WorksheetsPage() {
   const [showForm, setShowForm] = useState(false);
 const [success, setSuccess] = useState('');
 const [editingWorksheet, setEditingWorksheet] = useState(null);
+const [gradeFilter, setGradeFilter] = useState('all');
 
   useEffect(() => {
     getWorksheets()
@@ -33,6 +34,11 @@ async function handleCreate(data) {
     setError(err.message);
   }
 }
+const filteredWorksheets = worksheets.filter(
+  (worksheet) =>
+    gradeFilter === 'all' ||
+    worksheet.grade === Number(gradeFilter)
+);
 async function handleDelete(id) {
   if (!window.confirm('Sigur dorești să ștergi această fișă?')) {
   
@@ -68,6 +74,19 @@ async function handleUpdate(data) {
     <section className="worksheets">
       <h1>MateFișe</h1>
       <p>Bibliotecă de fișe de matematică pentru clasele V–VIII.</p>
+      <label>
+  Filtrează după clasă:
+  <select
+    value={gradeFilter}
+    onChange={(e) => setGradeFilter(e.target.value)}
+  >
+    <option value="all">Toate clasele</option>
+    <option value="5">Clasa a V-a</option>
+    <option value="6">Clasa a VI-a</option>
+    <option value="7">Clasa a VII-a</option>
+    <option value="8">Clasa a VIII-a</option>
+  </select>
+</label>
 {!showForm && (
   <button onClick={() => setShowForm(true)}>
     + Adaugă fișă
@@ -90,12 +109,12 @@ async function handleUpdate(data) {
       {loading && <p>Se încarcă fișele...</p>}
       {error && <p className="error">{error}</p>}
 
-      {!loading && !error && worksheets.length === 0 && (
-        <p>Nu există fișe disponibile.</p>
+{!loading && !error && filteredWorksheets.length === 0 && (
+          <p>Nu există fișe disponibile.</p>
       )}
 
-      {worksheets.map((worksheet) => (
-        <article key={worksheet.id}>
+{filteredWorksheets.map((worksheet) => (
+          <article key={worksheet.id}>
           <h2>{worksheet.title}</h2>
           <p>Clasa: {worksheet.grade}</p>
           <p>Capitol: {worksheet.chapter}</p>
